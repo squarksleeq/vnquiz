@@ -1381,33 +1381,15 @@
 
   </main>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      updateDoc,
-      deleteDoc,
-      onSnapshot,
-      writeBatch
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+  <script>
     (function() {
       "use strict";
 
       // =========================================================================
-      // 0. Firebase Firestore 클라우드 설정 (실시간 다중 기기 동기화)
+      // 0. 구글 스프레드시트(Google Apps Script) 서버 동기화 설정
       // =========================================================================
-      var appId = typeof __app_id !== "undefined" ? __app_id : "vn-vocab-quiz";
-      var firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null;
-      var db = null;
-      var auth = null;
-      var currentUser = null;
+      var GAS_URL = "https://script.google.com/macros/s/AKfycbyGXYYO9hlQQ4IxiNfrJzJ5cm-wPsuV88--aGTtnR-Wf0pteNrEYUAJbPvc8O2otR11/exec";
       var cloudReady = false;
-      var unsubscribeSnapshot = null;
 
       function setSyncStatus(mode, text) {
         var el = document.getElementById("cloud-sync-badge");
@@ -1415,7 +1397,7 @@
         el.className = "sync-badge";
         if (mode === "synced") {
           el.classList.add("synced");
-          el.textContent = text || ("☁️ 서버 동기화됨 (" + wordDB.length + "개)");
+          el.textContent = text || ("☁️ 시트 동기화됨 (" + wordDB.length + "개)");
         } else if (mode === "offline") {
           el.classList.add("offline");
           el.textContent = text || "오프라인 캐시";
@@ -1425,7 +1407,6 @@
       }
 
       function makeDocId(vnText) {
-        // 안전한 Firestore 문서 ID 생성
         var raw = String(vnText || "").trim().toLowerCase();
         var hash = 0;
         for (var i = 0; i < raw.length; i++) {
@@ -1435,161 +1416,144 @@
         return "w_" + Math.abs(hash).toString(36) + "_" + raw.replace(/[^a-z0-9]/g, "").slice(0, 12);
       }
 
-      function getVocabCollection() {
-        return collection(db, "artifacts", appId, "public", "data", "vocab_items");
-      }
-
-      function getVocabDoc(docId) {
-        return doc(db, "artifacts", appId, "public", "data", "vocab_items", docId);
+      async function postToGas(payload) {
+        // Apps Script CORS 우회를 위해 text/plain 헤더로 전송
+        var res = await fetch(GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        return res;
       }
 
       async function seedDefaultVocabToCloud() {
-        if (!db || !currentUser) return;
         try {
-          var batch = writeBatch(db);
-          var count = 0;
-          for (var i = 0; i < DEFAULT_VOCAB.length; i++) {
-            var item = DEFAULT_VOCAB[i];
-            var id = makeDocId(item.vn);
-            var ts = Date.now() - (DEFAULT_VOCAB.length - i);
-            batch.set(getVocabDoc(id), {
-              id: id,
+          setSyncStatus("syncing", "시트 초기 등록 중...");
+          var baseTime = Date.now();
+          var seeded = DEFAULT_VOCAB.map(function(item, idx) {
+            var ts = baseTime - (DEFAULT_VOCAB.length - idx);
+            return {
+              id: makeDocId(item.vn),
               vn: item.vn,
               ko: item.ko,
               isCustom: false,
               isEdited: false,
-              isNewSet: i >= NEWSET_START_INDEX,
-              origIndex: i + 1,
+              isNewSet: idx >= NEWSET_START_INDEX,
+              origIndex: idx + 1,
               createdAt: ts,
               updatedAt: ts
-            });
-            count++;
-            if (count === 400) {
-              await batch.commit();
-              batch = writeBatch(db);
-              count = 0;
-            }
+            };
+          });
+          await postToGas({ action: "seed", words: seeded });
+          wordDB = seeded;
+          saveData();
+          cloudReady = true;
+          setSyncStatus("synced", "☁️ 시트 동기화됨 (" + wordDB.length + "개)");
+          showToast("기본 424개 단어를 구글 시트 서버에 등록했습니다!");
+          if (!document.getElementById("section-db").classList.contains("hidden")) {
+            renderWordList();
           }
-          if (count > 0) {
-            await batch.commit();
-          }
-          showToast("기본 424개 단어를 클라우드 서버에 저장했습니다!");
         } catch (err) {
-          console.error("Seed error:", err);
+          console.error("GAS seed error:", err);
           setSyncStatus("offline", "오프라인 캐시");
         }
       }
 
       async function initCloud() {
-        if (!firebaseConfig) {
+        if (!GAS_URL) {
           setSyncStatus("offline", "오프라인 캐시");
           return;
         }
         try {
-          setSyncStatus("syncing", "동기화 중...");
-          var app = initializeApp(firebaseConfig);
-          db = getFirestore(app);
-          auth = getAuth(app);
+          setSyncStatus("syncing", "시트 연결 중...");
+          var res = await fetch(GAS_URL, { method: "GET" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          var data = await res.json();
 
-          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(auth);
-          }
-          currentUser = auth.currentUser;
-          if (!currentUser) {
-            setSyncStatus("offline", "오프라인 캐시");
+          if (!Array.isArray(data) || data.length === 0) {
+            await seedDefaultVocabToCloud();
             return;
           }
 
+          var cloudItems = data.filter(function(d) { return d && d.vn; }).map(function(d) {
+            return {
+              id: String(d.id || makeDocId(d.vn)),
+              vn: String(d.vn),
+              ko: String(d.ko || ""),
+              isCustom: !!d.isCustom,
+              isEdited: !!d.isEdited,
+              isNewSet: !!d.isNewSet,
+              origIndex: typeof d.origIndex === "number" ? d.origIndex : null,
+              createdAt: Number(d.createdAt || d.updatedAt || 0),
+              updatedAt: Number(d.updatedAt || 0)
+            };
+          });
+
+          cloudItems.sort(function(a, b) {
+            var diff = (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0);
+            if (diff !== 0) return diff;
+            return (b.origIndex || 0) - (a.origIndex || 0);
+          });
+
+          wordDB = cloudItems;
           cloudReady = true;
-          if (unsubscribeSnapshot) unsubscribeSnapshot();
-
-          unsubscribeSnapshot = onSnapshot(
-            getVocabCollection(),
-            async function(snapshot) {
-              if (snapshot.empty) {
-                await seedDefaultVocabToCloud();
-                return;
-              }
-              var cloudItems = [];
-              snapshot.forEach(function(docSnap) {
-                var d = docSnap.data();
-                if (d && d.vn) {
-                  cloudItems.push({
-                    id: docSnap.id,
-                    vn: d.vn,
-                    ko: d.ko || "",
-                    isCustom: !!d.isCustom,
-                    isEdited: !!d.isEdited,
-                    isNewSet: !!d.isNewSet,
-                    origIndex: typeof d.origIndex === "number" ? d.origIndex : null,
-                    createdAt: d.createdAt || d.updatedAt || 0,
-                    updatedAt: d.updatedAt || 0
-                  });
-                }
-              });
-
-              // JS 메모리에서 최신순 정렬 (createdAt 내림차순, 같으면 updatedAt)
-              cloudItems.sort(function(a, b) {
-                var diff = (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0);
-                if (diff !== 0) return diff;
-                return (b.origIndex || 0) - (a.origIndex || 0);
-              });
-
-              wordDB = cloudItems;
-              saveData(); // 오프라인 대비 캐시 업데이트
-              setSyncStatus("synced", "☁️ 서버 동기화됨 (" + wordDB.length + "개)");
-              if (!document.getElementById("section-db").classList.contains("hidden")) {
-                renderWordList();
-              }
-              if (quiz.active) {
-                refreshCurrentQuestionDisplay();
-              }
-            },
-            function(error) {
-              console.error("Firestore snapshot error:", error);
-              setSyncStatus("offline", "오프라인 캐시");
-            }
-          );
+          saveData();
+          setSyncStatus("synced", "☁️ 시트 동기화됨 (" + wordDB.length + "개)");
+          if (!document.getElementById("section-db").classList.contains("hidden")) {
+            renderWordList();
+          }
+          if (quiz.active) {
+            refreshCurrentQuestionDisplay();
+          }
         } catch (err) {
-          console.error("Firebase init error:", err);
+          console.error("GAS fetch error:", err);
           setSyncStatus("offline", "오프라인 캐시");
         }
       }
 
       async function saveWordToCloud(wordObj) {
-        if (!cloudReady || !currentUser || !db || !wordObj) return;
+        if (!GAS_URL || !wordObj) return;
         try {
           var id = wordObj.id || makeDocId(wordObj.vn);
           wordObj.id = id;
           var now = Date.now();
           if (!wordObj.createdAt) wordObj.createdAt = now;
-          await setDoc(getVocabDoc(id), {
-            id: id,
-            vn: wordObj.vn,
-            ko: wordObj.ko,
-            isCustom: !!wordObj.isCustom,
-            isEdited: !!wordObj.isEdited,
-            isNewSet: !!wordObj.isNewSet,
-            origIndex: typeof wordObj.origIndex === "number" ? wordObj.origIndex : null,
-            createdAt: wordObj.createdAt,
-            updatedAt: wordObj.updatedAt || now
+          setSyncStatus("syncing", "시트 저장 중...");
+          await postToGas({
+            action: "save",
+            word: {
+              id: id,
+              vn: wordObj.vn,
+              ko: wordObj.ko,
+              isCustom: !!wordObj.isCustom,
+              isEdited: !!wordObj.isEdited,
+              isNewSet: !!wordObj.isNewSet,
+              origIndex: typeof wordObj.origIndex === "number" ? wordObj.origIndex : null,
+              createdAt: wordObj.createdAt,
+              updatedAt: wordObj.updatedAt || now
+            }
           });
+          cloudReady = true;
+          setSyncStatus("synced", "☁️ 시트 동기화됨 (" + wordDB.length + "개)");
         } catch (err) {
-          console.error("Save word error:", err);
-          showToast("서버 저장 실패 (오프라인 캐시에 보관됨)", true);
+          console.error("GAS save error:", err);
+          setSyncStatus("offline", "오프라인 캐시");
+          showToast("시트 저장 실패 (오프라인 캐시에 보관됨)", true);
         }
       }
 
       async function deleteWordFromCloud(wordObj) {
-        if (!cloudReady || !currentUser || !db || !wordObj) return;
+        if (!GAS_URL || !wordObj) return;
         try {
           var id = wordObj.id || makeDocId(wordObj.vn);
-          await deleteDoc(getVocabDoc(id));
+          setSyncStatus("syncing", "시트 삭제 중...");
+          await postToGas({ action: "delete", id: id });
+          cloudReady = true;
+          setSyncStatus("synced", "☁️ 시트 동기화됨 (" + wordDB.length + "개)");
         } catch (err) {
-          console.error("Delete word error:", err);
-          showToast("서버 삭제 중 오류가 발생했습니다.", true);
+          console.error("GAS delete error:", err);
+          setSyncStatus("offline", "오프라인 캐시");
+          showToast("시트 삭제 중 오류가 발생했습니다.", true);
         }
       }
 
