@@ -2082,6 +2082,29 @@
       var selectedDir = "VN_TO_KO"; // VN_TO_KO | KO_TO_VN | MIXED
       var selectedCount = 30; // 30 | 50 | 100 | "ALL"
       var dbFilterMode = "ALL"; // ALL | NEWSET | CUSTOM | WRONG
+      var dbSortMode = "LATEST"; // LATEST | INDEX
+      var selectedVoiceName = "";
+      var fallbackAudio = null;
+      var editingTarget = { wordRef: null, fromQuiz: false };
+      var quiz = {
+        active: false,
+        questions: [],
+        index: 0,
+        score: 0,
+        streak: 0,
+        answered: false,
+        sessionWrongs: [],
+        timerId: null
+      };
+
+      function safeGetStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
       function playOnlineFallback(cleanText, onComplete) {
         try {
           if (fallbackAudio) {
@@ -2238,62 +2261,6 @@
 
         if (selectedVoiceName) {
           sel.value = selectedVoiceName;
-        }
-      }
-
-      function playOnlineFallback(cleanText) {
-        try {
-          if (fallbackAudio) {
-            fallbackAudio.pause();
-            fallbackAudio = null;
-          }
-          var url = "https://translate.google.com/translate_tts?ie=UTF-8&q=" +
-            encodeURIComponent(cleanText) + "&tl=vi&client=tw-ob";
-          fallbackAudio = new Audio(url);
-          fallbackAudio.play().catch(function() {});
-        } catch (e) {}
-      }
-
-      function speakText(text) {
-        if (!text) return;
-        var clean = String(text).replace(/\([^)]*\)/g, "").trim();
-        if (!clean) return;
-
-        var viVoices = getVietnameseVoices();
-        if (selectedVoiceName === "__ONLINE__" || !("speechSynthesis" in window) || viVoices.length === 0) {
-          playOnlineFallback(clean);
-          return;
-        }
-
-        try {
-          window.speechSynthesis.cancel();
-          var utter = new SpeechSynthesisUtterance(clean);
-          utter.lang = "vi-VN";
-          utter.rate = 0.92;
-
-          var chosen = null;
-          if (selectedVoiceName) {
-            for (var i = 0; i < viVoices.length; i++) {
-              if (viVoices[i].name === selectedVoiceName) {
-                chosen = viVoices[i];
-                break;
-              }
-            }
-          }
-          if (!chosen && viVoices.length > 0) {
-            chosen = viVoices[0];
-          }
-          if (chosen) {
-            utter.voice = chosen;
-          }
-
-          utter.onerror = function() {
-            playOnlineFallback(clean);
-          };
-
-          window.speechSynthesis.speak(utter);
-        } catch (err) {
-          playOnlineFallback(clean);
         }
       }
 
