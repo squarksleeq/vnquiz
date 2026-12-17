@@ -816,6 +816,31 @@
       font-size: 13px;
     }
 
+    .sort-toggle-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .sort-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.12s;
+      white-space: nowrap;
+    }
+
+    .sort-btn.active {
+      background: #fff;
+      color: var(--primary-hover);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
     .word-list {
       max-height: 440px;
       overflow-y: auto;
@@ -1321,6 +1346,10 @@
         <!-- 검색 및 필터 -->
         <div class="search-row">
           <input type="text" id="db-search-input" class="search-input" placeholder="베트남어 또는 한국어 뜻 검색..." />
+          <div class="sort-toggle-group" role="group" aria-label="단어 정렬 순서">
+            <button type="button" id="sort-latest-btn" class="sort-btn active" data-sort="LATEST">최신순</button>
+            <button type="button" id="sort-index-btn" class="sort-btn" data-sort="INDEX">번호순</button>
+          </div>
           <button type="button" id="filter-all-btn" class="pill-btn db-filter-btn active" data-filter="ALL">전체</button>
           <button type="button" id="filter-newset-btn" class="pill-btn db-filter-btn" data-filter="NEWSET">새 단어장2 (101)</button>
           <button type="button" id="filter-custom-btn" class="pill-btn db-filter-btn" data-filter="CUSTOM">추가/수정됨</button>
@@ -1422,6 +1451,7 @@
           for (var i = 0; i < DEFAULT_VOCAB.length; i++) {
             var item = DEFAULT_VOCAB[i];
             var id = makeDocId(item.vn);
+            var ts = Date.now() - (DEFAULT_VOCAB.length - i);
             batch.set(getVocabDoc(id), {
               id: id,
               vn: item.vn,
@@ -1429,7 +1459,9 @@
               isCustom: false,
               isEdited: false,
               isNewSet: i >= NEWSET_START_INDEX,
-              updatedAt: Date.now() - (DEFAULT_VOCAB.length - i)
+              origIndex: i + 1,
+              createdAt: ts,
+              updatedAt: ts
             });
             count++;
             if (count === 400) {
@@ -1491,14 +1523,18 @@
                     isCustom: !!d.isCustom,
                     isEdited: !!d.isEdited,
                     isNewSet: !!d.isNewSet,
+                    origIndex: typeof d.origIndex === "number" ? d.origIndex : null,
+                    createdAt: d.createdAt || d.updatedAt || 0,
                     updatedAt: d.updatedAt || 0
                   });
                 }
               });
 
-              // JS 메모리에서 정렬 (복합 쿼리/인덱스 불필요)
+              // JS 메모리에서 최신순 정렬 (createdAt 내림차순, 같으면 updatedAt)
               cloudItems.sort(function(a, b) {
-                return (b.updatedAt || 0) - (a.updatedAt || 0);
+                var diff = (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0);
+                if (diff !== 0) return diff;
+                return (b.origIndex || 0) - (a.origIndex || 0);
               });
 
               wordDB = cloudItems;
@@ -1527,6 +1563,8 @@
         try {
           var id = wordObj.id || makeDocId(wordObj.vn);
           wordObj.id = id;
+          var now = Date.now();
+          if (!wordObj.createdAt) wordObj.createdAt = now;
           await setDoc(getVocabDoc(id), {
             id: id,
             vn: wordObj.vn,
@@ -1534,7 +1572,9 @@
             isCustom: !!wordObj.isCustom,
             isEdited: !!wordObj.isEdited,
             isNewSet: !!wordObj.isNewSet,
-            updatedAt: Date.now()
+            origIndex: typeof wordObj.origIndex === "number" ? wordObj.origIndex : null,
+            createdAt: wordObj.createdAt,
+            updatedAt: wordObj.updatedAt || now
           });
         } catch (err) {
           console.error("Save word error:", err);
@@ -2031,6 +2071,7 @@
       var selectedDir = "VN_TO_KO"; // VN_TO_KO | KO_TO_VN | MIXED
       var selectedCount = 20; // 10 | 20 | 30 | "ALL"
       var dbFilterMode = "ALL"; // ALL | NEWSET | CUSTOM | WRONG
+      var dbSortMode = "LATEST"; // LATEST (최신순) | INDEX (번호순)
       var selectedVoiceName = "";
       var fallbackAudio = null;
 
@@ -2197,13 +2238,18 @@
       // 4. 데이터 초기화, 오타 자동 마이그레이션 및 영구 저장
       // =========================================================================
       function buildDefaultList() {
+        var baseTime = Date.now();
         return DEFAULT_VOCAB.map(function(item, idx) {
+          var ts = baseTime - (DEFAULT_VOCAB.length - idx);
           return {
             vn: item.vn,
             ko: item.ko,
             isCustom: false,
             isEdited: false,
-            isNewSet: idx >= NEWSET_START_INDEX
+            isNewSet: idx >= NEWSET_START_INDEX,
+            origIndex: idx + 1,
+            createdAt: ts,
+            updatedAt: ts
           };
         });
       }
@@ -2305,6 +2351,16 @@
           });
 
           wordDB = missingDefaults.concat(cleanedList);
+          // 기존 로컬 데이터에 createdAt/origIndex가 없으면 안전한 기본값 부여
+          var fallbackBase = Date.now();
+          wordDB.forEach(function(item, idx) {
+            if (typeof item.origIndex !== "number") {
+              item.origIndex = idx + 1;
+            }
+            if (!item.createdAt) {
+              item.createdAt = item.updatedAt || (fallbackBase - (wordDB.length - idx));
+            }
+          });
           saveData();
         }
 
@@ -2351,10 +2407,12 @@
         }
 
         if (existingIdx !== -1) {
+          var nowUpd = Date.now();
           wordDB[existingIdx].ko = ko;
           wordDB[existingIdx].isCustom = true;
           wordDB[existingIdx].isEdited = true;
-          wordDB[existingIdx].updatedAt = Date.now();
+          wordDB[existingIdx].createdAt = nowUpd;
+          wordDB[existingIdx].updatedAt = nowUpd;
           var updated = wordDB.splice(existingIdx, 1)[0];
           wordDB.unshift(updated);
           saveData();
@@ -2362,6 +2420,12 @@
           renderWordList();
           showToast("저장됨! 기존 단어 \"" + vn + "\" 뜻 업데이트 완료");
         } else {
+          var nowAdd = Date.now();
+          var maxOrig = 0;
+          for (var j = 0; j < wordDB.length; j++) {
+            var oi = typeof wordDB[j].origIndex === "number" ? wordDB[j].origIndex : 0;
+            if (oi > maxOrig) maxOrig = oi;
+          }
           var newWord = {
             id: makeDocId(vn),
             vn: vn,
@@ -2369,7 +2433,9 @@
             isCustom: true,
             isEdited: false,
             isNewSet: false,
-            updatedAt: Date.now()
+            origIndex: Math.max(maxOrig, wordDB.length) + 1,
+            createdAt: nowAdd,
+            updatedAt: nowAdd
           };
           wordDB.unshift(newWord);
           saveData();
@@ -2896,7 +2962,9 @@
         if (!box) return;
         var query = (document.getElementById("db-search-input").value || "").toLowerCase().trim();
 
+        var totalLen = wordDB.length;
         var filtered = wordDB.map(function(item, idx) {
+          var displayNum = typeof item.origIndex === "number" ? item.origIndex : (totalLen - idx);
           return {
             ref: item,
             vn: item.vn,
@@ -2905,6 +2973,8 @@
             isEdited: !!item.isEdited,
             isNewSet: !!item.isNewSet,
             isWrong: !!wrongSet[item.vn.toLowerCase()],
+            displayNum: displayNum,
+            createdAt: item.createdAt || item.updatedAt || 0,
             idx: idx
           };
         }).filter(function(item) {
@@ -2915,12 +2985,24 @@
           return item.vn.toLowerCase().indexOf(query) !== -1 || item.ko.toLowerCase().indexOf(query) !== -1;
         });
 
+        // 최신순(기본) vs 번호순 정렬 적용
+        if (dbSortMode === "LATEST") {
+          filtered.sort(function(a, b) {
+            if (b.createdAt !== a.createdAt) return b.createdAt - a.createdAt;
+            return b.displayNum - a.displayNum;
+          });
+        } else {
+          filtered.sort(function(a, b) {
+            return a.displayNum - b.displayNum;
+          });
+        }
+
         if (filtered.length === 0) {
           box.innerHTML = "<div style=\"padding:28px; text-align:center; font-size:13px; color:#94a3b8;\">조건에 맞는 단어가 없습니다.</div>";
           return;
         }
 
-        box.innerHTML = filtered.map(function(item, i) {
+        box.innerHTML = filtered.map(function(item) {
           var badges = "";
           if (item.isCustom) badges += "<span class=\"badge-tag badge-custom\">추가됨</span>";
           if (item.isEdited) badges += "<span class=\"badge-tag badge-edited\">수정됨</span>";
@@ -2933,7 +3015,7 @@
 
           return "<div class=\"word-row\">" +
             "<div style=\"display:flex; align-items:center; gap:10px; min-width:0;\">" +
-              "<span class=\"word-idx\">#" + (i + 1) + "</span>" +
+              "<span class=\"word-idx\">#" + item.displayNum + "</span>" +
               "<button type=\"button\" class=\"btn-speak-sm\" data-speak-vn=\"" + escapeAttr(item.vn) + "\">🔊</button>" +
               "<div style=\"min-width:0;\">" +
                 "<div style=\"font-size:14px; font-weight:800;\">" + escapeHtml(item.vn) + badges + "</div>" +
@@ -3181,18 +3263,29 @@
 
           var addedCount = 0;
           var updatedCount = 0;
-          parsed.reverse().forEach(function(item) {
+          var bulkNow = Date.now();
+          var maxOrigBulk = 0;
+          for (var m = 0; m < wordDB.length; m++) {
+            var moi = typeof wordDB[m].origIndex === "number" ? wordDB[m].origIndex : 0;
+            if (moi > maxOrigBulk) maxOrigBulk = moi;
+          }
+          parsed.reverse().forEach(function(item, bIdx) {
             var key = item.vn.toLowerCase();
+            var ts = bulkNow + bIdx;
             if (typeof existingMap[key] === "number") {
               wordDB[existingMap[key]].ko = item.ko;
               wordDB[existingMap[key]].isCustom = true;
               wordDB[existingMap[key]].isEdited = true;
-              wordDB[existingMap[key]].updatedAt = Date.now();
+              wordDB[existingMap[key]].createdAt = ts;
+              wordDB[existingMap[key]].updatedAt = ts;
               saveWordToCloud(wordDB[existingMap[key]]);
               updatedCount++;
             } else {
+              maxOrigBulk++;
               item.id = makeDocId(item.vn);
-              item.updatedAt = Date.now();
+              item.origIndex = maxOrigBulk;
+              item.createdAt = ts;
+              item.updatedAt = ts;
               wordDB.unshift(item);
               saveWordToCloud(item);
               addedCount++;
@@ -3256,17 +3349,25 @@
 
         // 음성 선택 및 테스트
         document.getElementById("voice-select").addEventListener("change", function(e) {
-          selectedVoiceName = e.target.value;
+          selectedVoiceName = e.target.value || "";
           safeSetStorage(VOICE_KEY, selectedVoiceName);
-          speakText("Xin chào, tôi là giọng miền Nam.");
         });
 
         document.getElementById("btn-test-voice").addEventListener("click", function() {
           speakText("Xin chào, tôi là giọng miền Nam.");
         });
 
-        // 단어장 탭 검색, 필터, 백업/복원
+        // 단어장 탭 검색, 필터, 정렬, 백업/복원
         document.getElementById("db-search-input").addEventListener("input", renderWordList);
+
+        document.querySelectorAll(".sort-btn").forEach(function(btn) {
+          btn.addEventListener("click", function() {
+            document.querySelectorAll(".sort-btn").forEach(function(b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            dbSortMode = btn.getAttribute("data-sort") || "LATEST";
+            renderWordList();
+          });
+        });
 
         document.querySelectorAll(".db-filter-btn").forEach(function(btn) {
           btn.addEventListener("click", function() {
