@@ -668,7 +668,7 @@
     }
 
     .run-countdown {
-      animation: shrinkCountdown 1.5s linear forwards;
+      animation: shrinkCountdown 1s linear forwards;
     }
 
     .shortcut-hint {
@@ -1215,9 +1215,9 @@
 
           <div class="setup-row">
             <span class="setup-label">문항 수:</span>
-            <button type="button" class="pill-btn count-btn" data-count="10">10문제</button>
-            <button type="button" class="pill-btn count-btn active" data-count="20">20문제</button>
-            <button type="button" class="pill-btn count-btn" data-count="30">30문제</button>
+            <button type="button" class="pill-btn count-btn active" data-count="30">30문제</button>
+            <button type="button" class="pill-btn count-btn" data-count="50">50문제</button>
+            <button type="button" class="pill-btn count-btn" data-count="100">100문제</button>
             <button type="button" class="pill-btn count-btn" data-count="ALL">전체 무작위</button>
           </div>
 
@@ -1225,7 +1225,7 @@
             <div class="checkbox-group">
               <label class="checkbox-label">
                 <input type="checkbox" id="chk-auto-advance" checked />
-                <span>정답 시 1.5초 자동 넘김</span>
+                <span>정답 시 음성 후 1초 자동 넘김</span>
               </label>
               <label class="checkbox-label">
                 <input type="checkbox" id="chk-auto-tts" checked />
@@ -2080,33 +2080,85 @@
       var wrongSet = {}; // { lowercase_vn: true }
       var selectedPool = "ALL"; // ALL | NEWSET | CUSTOM | WRONG
       var selectedDir = "VN_TO_KO"; // VN_TO_KO | KO_TO_VN | MIXED
-      var selectedCount = 20; // 10 | 20 | 30 | "ALL"
+      var selectedCount = 30; // 30 | 50 | 100 | "ALL"
       var dbFilterMode = "ALL"; // ALL | NEWSET | CUSTOM | WRONG
-      var dbSortMode = "LATEST"; // LATEST (최신순) | INDEX (번호순)
-      var selectedVoiceName = "";
-      var fallbackAudio = null;
-
-      var editingTarget = {
-        wordRef: null,
-        fromQuiz: false
-      };
-
-      var quiz = {
-        active: false,
-        questions: [],
-        index: 0,
-        score: 0,
-        streak: 0,
-        answered: false,
-        sessionWrongs: [],
-        timerId: null
-      };
-
-      function safeGetStorage(key) {
+      function playOnlineFallback(cleanText, onComplete) {
         try {
-          return window.localStorage.getItem(key);
+          if (fallbackAudio) {
+            fallbackAudio.pause();
+            fallbackAudio = null;
+          }
+          var url = "https://translate.google.com/translate_tts?ie=UTF-8&q=" +
+            encodeURIComponent(cleanText) + "&tl=vi&client=tw-ob";
+          fallbackAudio = new Audio(url);
+          var done = false;
+          var finish = function() {
+            if (done) return;
+            done = true;
+            if (typeof onComplete === "function") onComplete();
+          };
+          fallbackAudio.onended = finish;
+          fallbackAudio.onerror = finish;
+          fallbackAudio.play().catch(finish);
         } catch (e) {
-          return null;
+          if (typeof onComplete === "function") onComplete();
+        }
+      }
+
+      function speakText(text, onComplete) {
+        var called = false;
+        var safeComplete = function() {
+          if (called) return;
+          called = true;
+          if (typeof onComplete === "function") onComplete();
+        };
+
+        if (!text) {
+          safeComplete();
+          return;
+        }
+        var clean = String(text).replace(/\([^)]*\)/g, "").trim();
+        if (!clean) {
+          safeComplete();
+          return;
+        }
+
+        var viVoices = getVietnameseVoices();
+        if (selectedVoiceName === "__ONLINE__" || !("speechSynthesis" in window) || viVoices.length === 0) {
+          playOnlineFallback(clean, safeComplete);
+          return;
+        }
+
+        try {
+          window.speechSynthesis.cancel();
+          var utter = new SpeechSynthesisUtterance(clean);
+          utter.lang = "vi-VN";
+          utter.rate = 0.92;
+
+          var chosen = null;
+          if (selectedVoiceName) {
+            for (var i = 0; i < viVoices.length; i++) {
+              if (viVoices[i].name === selectedVoiceName) {
+                chosen = viVoices[i];
+                break;
+              }
+            }
+          }
+          if (!chosen && viVoices.length > 0) {
+            chosen = viVoices[0];
+          }
+          if (chosen) {
+            utter.voice = chosen;
+          }
+
+          utter.onend = safeComplete;
+          utter.onerror = function() {
+            playOnlineFallback(clean, safeComplete);
+          };
+
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          playOnlineFallback(clean, safeComplete);
         }
       }
 
@@ -2800,9 +2852,7 @@
         });
 
         var autoTts = document.getElementById("chk-auto-tts");
-        if (q.direction === "KO_TO_VN" && autoTts && autoTts.checked) {
-          speakText(q.word.vn);
-        }
+        var shouldSpeakOnCorrect = (q.direction === "KO_TO_VN" && autoTts && autoTts.checked);
 
         var feedbackBox = document.getElementById("feedback-box");
         var feedbackMsg = document.getElementById("feedback-msg");
@@ -2814,6 +2864,21 @@
         topNext.disabled = false;
         topNext.textContent = nextLabel;
         inlineNext.textContent = nextLabel;
+
+        var startOneSecCountdown = function() {
+          if (!quiz.active || !quiz.answered) return;
+          feedbackMsg.textContent = "✓ 정답입니다! 1초 후 다음 문제로 넘어갑니다...";
+          var track = document.getElementById("countdown-track");
+          var fill = document.getElementById("countdown-fill");
+          track.classList.remove("hidden");
+          fill.classList.remove("run-countdown");
+          void fill.offsetWidth;
+          fill.classList.add("run-countdown");
+
+          quiz.timerId = setTimeout(function() {
+            goNextQuestion();
+          }, 1000);
+        };
 
         if (isCorrect) {
           quiz.score++;
@@ -2827,20 +2892,22 @@
 
           feedbackMsg.className = "feedback-msg ok";
           if (autoAdvance && autoAdvance.checked) {
-            feedbackMsg.textContent = "✓ 정답입니다! 1.5초 후 다음 문제로 넘어갑니다...";
-            var track = document.getElementById("countdown-track");
-            var fill = document.getElementById("countdown-fill");
-            track.classList.remove("hidden");
-            void fill.offsetWidth;
-            fill.classList.add("run-countdown");
-
-            quiz.timerId = setTimeout(function() {
-              goNextQuestion();
-            }, 1500);
+            if (shouldSpeakOnCorrect) {
+              feedbackMsg.textContent = "✓ 정답입니다! 음성이 끝난 뒤 1초 후 넘어갑니다...";
+              speakText(q.word.vn, startOneSecCountdown);
+            } else {
+              startOneSecCountdown();
+            }
           } else {
+            if (shouldSpeakOnCorrect) {
+              speakText(q.word.vn);
+            }
             feedbackMsg.textContent = "✓ 정답입니다!";
           }
         } else {
+          if (shouldSpeakOnCorrect) {
+            speakText(q.word.vn);
+          }
           quiz.streak = 0;
           wrongSet[vnKey] = true;
           saveWrongSet();
