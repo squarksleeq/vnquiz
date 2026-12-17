@@ -1466,7 +1466,8 @@
         }
         try {
           setSyncStatus("syncing", "시트 연결 중...");
-          var res = await fetch(GAS_URL, { method: "GET" });
+          var bustUrl = GAS_URL + (GAS_URL.indexOf("?") === -1 ? "?" : "&") + "_t=" + Date.now();
+          var res = await fetch(bustUrl, { method: "GET", cache: "no-store" });
           if (!res.ok) throw new Error("HTTP " + res.status);
           var data = await res.json();
 
@@ -3104,6 +3105,12 @@
         // 헤더 탭 & 새 단어 추가 모달 열기
         document.getElementById("tab-quiz-btn").addEventListener("click", function() { switchTab("quiz"); });
         document.getElementById("tab-db-btn").addEventListener("click", function() { switchTab("db"); });
+        document.getElementById("cloud-sync-badge").style.cursor = "pointer";
+        document.getElementById("cloud-sync-badge").title = "클릭하여 구글 시트에서 최신 단어 다시 불러오기";
+        document.getElementById("cloud-sync-badge").addEventListener("click", function() {
+          initCloud();
+          showToast("구글 시트에서 최신 단어를 다시 불러옵니다...");
+        });
         document.getElementById("open-modal-btn").addEventListener("click", openAddModal);
         document.getElementById("btn-db-open-modal").addEventListener("click", openAddModal);
 
