@@ -1465,7 +1465,7 @@
           return;
         }
         try {
-          setSyncStatus("syncing", "시트 연결 중...");
+          setSyncStatus("syncing", "시트 양방향 동기화 중...");
           var bustUrl = GAS_URL + (GAS_URL.indexOf("?") === -1 ? "?" : "&") + "_t=" + Date.now();
           var res = await fetch(bustUrl, { method: "GET", cache: "no-store" });
           if (!res.ok) throw new Error("HTTP " + res.status);
@@ -1476,11 +1476,17 @@
             return;
           }
 
-          var cloudItems = data.filter(function(d) { return d && d.vn; }).map(function(d) {
-            return {
+          var cloudMap = {};
+          var mergedList = [];
+          var toUpload = [];
+
+          // 1) 시트(서버)에 있는 단어들을 먼저 맵에 담기
+          data.forEach(function(d) {
+            if (!d || !d.vn) return;
+            var item = {
               id: String(d.id || makeDocId(d.vn)),
-              vn: String(d.vn),
-              ko: String(d.ko || ""),
+              vn: String(d.vn).trim(),
+              ko: String(d.ko || "").trim(),
               isCustom: !!d.isCustom,
               isEdited: !!d.isEdited,
               isNewSet: !!d.isNewSet,
@@ -1488,17 +1494,57 @@
               createdAt: Number(d.createdAt || d.updatedAt || 0),
               updatedAt: Number(d.updatedAt || 0)
             };
+            cloudMap[item.vn.toLowerCase()] = item;
           });
 
-          cloudItems.sort(function(a, b) {
+          // 2) 로컬(현재 기기) 단어와 병합: 로컬에만 있는 단어는 지우지 않고 시트로 업로드!
+          wordDB.forEach(function(localItem) {
+            if (!localItem || !localItem.vn) return;
+            var key = localItem.vn.trim().toLowerCase();
+            var cloudItem = cloudMap[key];
+
+            if (!cloudItem) {
+              // 시트에 없는 로컬 신규 단어 -> 유지하고 시트로 업로드 대기
+              mergedList.push(localItem);
+              toUpload.push(localItem);
+            } else {
+              // 양쪽에 다 있는 경우: 더 최신 updatedAt을 우선 유지
+              var localTime = Number(localItem.updatedAt || localItem.createdAt || 0);
+              var cloudTime = Number(cloudItem.updatedAt || cloudItem.createdAt || 0);
+              if (localTime > cloudTime && (localItem.isEdited || localItem.isCustom)) {
+                mergedList.push(localItem);
+                toUpload.push(localItem);
+              } else {
+                mergedList.push(cloudItem);
+              }
+              delete cloudMap[key];
+            }
+          });
+
+          // 3) 시트에만 있는 단어(다른 기기에서 추가한 단어) 추가
+          Object.keys(cloudMap).forEach(function(k) {
+            mergedList.push(cloudMap[k]);
+          });
+
+          mergedList.sort(function(a, b) {
             var diff = (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0);
             if (diff !== 0) return diff;
             return (b.origIndex || 0) - (a.origIndex || 0);
           });
 
-          wordDB = cloudItems;
+          wordDB = mergedList;
           cloudReady = true;
           saveData();
+
+          // 4) 시트에 아직 안 올라간 로컬 단어가 있으면 순차 업로드
+          if (toUpload.length > 0) {
+            setSyncStatus("syncing", "새 단어 " + toUpload.length + "개 시트 업로드 중...");
+            for (var u = 0; u < toUpload.length; u++) {
+              await saveWordToCloud(toUpload[u]);
+            }
+            showToast("로컬에만 있던 단어 " + toUpload.length + "개를 시트에 업로드했습니다!");
+          }
+
           setSyncStatus("synced", "☁️ 시트 동기화됨 (" + wordDB.length + "개)");
           if (!document.getElementById("section-db").classList.contains("hidden")) {
             renderWordList();
