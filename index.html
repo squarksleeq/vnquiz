@@ -3,649 +3,344 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>🇻🇳 나만의 베트남어 단어 퀴즈 (424+)</title>
+  <title>베트남어 &amp; 나만의 단어장 랜덤 퀴즈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f3f6f9;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --border: #e2e8f0;
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --line: #e2e8f0;
       --text: #0f172a;
-      --text-muted: #64748b;
+      --muted: #64748b;
       --primary: #059669;
-      --primary-hover: #047857;
-      --primary-light: #ecfdf5;
-      --primary-border: #a7f3d0;
-      --danger: #e11d48;
-      --danger-light: #fff1f2;
-      --danger-border: #fecdd3;
-      --amber: #d97706;
-      --amber-light: #fffbeb;
-      --amber-border: #fde68a;
-      --blue: #0284c7;
-      --blue-light: #f0f9ff;
-      --blue-border: #bae6fd;
-      --indigo: #4f46e5;
-      --indigo-light: #eef2ff;
-      --indigo-border: #c7d2fe;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --primary-dark: #047857;
+      --primary-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background-color: var(--bg);
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      line-height: 1.45;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      touch-action: manipulation;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .hidden { display: none !important; }
 
     /* 상단 헤더 */
     .app-header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.97);
-      border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
     }
 
     .header-inner {
-      max-width: 880px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-
-    .total-badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary-hover);
-      border: 1px solid var(--primary-border);
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .sync-badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid var(--border);
-    }
-
-    .sync-badge.synced {
-      background: var(--blue-light);
-      color: var(--blue);
-      border-color: var(--blue-border);
-    }
-
-    .sync-badge.offline {
-      background: var(--amber-light);
-      color: var(--amber);
-      border-color: var(--amber-border);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-add-primary {
-      background: var(--primary);
-      color: #fff;
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.22);
-      transition: background 0.15s, transform 0.1s;
-      white-space: nowrap;
-    }
-
-    .btn-add-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-add-primary:active {
-      transform: scale(0.97);
-    }
-
-    .nav-tabs {
-      display: flex;
-      background: #f1f5f9;
-      padding: 3px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-    }
-
-    .nav-tab {
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      transition: all 0.15s;
-      white-space: nowrap;
-    }
-
-    .nav-tab.active {
-      background: #fff;
-      color: var(--primary-hover);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    }
-
-    /* 메인 컨테이너 */
-    .main-container {
-      max-width: 880px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 14px;
-      flex: 1;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* 설정 바 */
-    .setup-card {
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-
-    .setup-grid {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .setup-row {
+    .header-top {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .setup-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text-muted);
-      min-width: 54px;
-    }
-
-    .pill-btn {
-      padding: 6px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
-      color: #475569;
-      background: #fff;
-      transition: all 0.12s;
-    }
-
-    .pill-btn:hover {
-      border-color: #34d399;
-      background: #f8fafc;
-    }
-
-    .pill-btn.active {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      color: var(--primary-hover);
-    }
-
-    .setup-footer {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid #f1f5f9;
-    }
-
-    .checkbox-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .checkbox-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #334155;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .checkbox-label input {
-      accent-color: var(--primary);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
-
-    .voice-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .voice-select {
-      padding: 6px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      max-width: 240px;
-    }
-
-    .btn-voice-test {
-      padding: 6px 11px;
-      border-radius: 9px;
-      background: var(--primary-light);
-      color: var(--primary-hover);
-      border: 1px solid var(--primary-border);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .btn-voice-test:hover {
-      background: #d1fae5;
-    }
-
-    /* 퀴즈 카드 */
-    .quiz-card {
-      padding: 18px 20px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .quiz-topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid #f1f5f9;
-    }
-
-    .quiz-stats {
-      display: flex;
-      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .progress-pill {
-      padding: 4px 11px;
-      border-radius: 8px;
-      background: var(--primary-light);
-      color: var(--primary-hover);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .score-text {
-      font-size: 13px;
-      font-weight: 700;
-      color: #475569;
-    }
-
-    .score-text strong {
-      color: var(--primary);
-    }
-
-    .streak-pill {
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--amber-light);
-      color: var(--amber);
-      border: 1px solid var(--amber-border);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .quiz-top-actions {
+    .brand-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-green {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: #a7f3d0;
+    }
+
+    .badge-sync {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #bfdbfe;
+      cursor: pointer;
+    }
+
+    .badge-sync.syncing {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .btn-edit-word {
-      padding: 7px 11px;
-      border-radius: 10px;
-      background: var(--indigo-light);
-      color: var(--indigo);
-      border: 1px solid var(--indigo-border);
-      font-size: 12px;
-      font-weight: 800;
+    .nav-tabs {
       display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.12s;
-    }
-
-    .btn-edit-word:hover {
-      background: #e0e7ff;
-    }
-
-    .btn-shuffle {
-      padding: 7px 11px;
-      border-radius: 10px;
       background: #f1f5f9;
-      color: #334155;
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
     }
 
-    .btn-shuffle:hover {
-      background: #e2e8f0;
-    }
-
-    .btn-next {
-      padding: 8px 14px;
-      border-radius: 10px;
+    .nav-tab {
+      padding: 7px 14px;
+      border-radius: 9px;
       font-size: 13px;
       font-weight: 700;
-      transition: all 0.15s;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      color: var(--muted);
+      transition: all 0.15s ease;
     }
 
-    .btn-next:disabled {
-      background: #f1f5f9;
-      color: #94a3b8;
-      cursor: not-allowed;
+    .nav-tab.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
-    .btn-next:not(:disabled) {
+    .btn-add-primary {
       background: var(--primary);
       color: #fff;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
     }
 
-    .btn-next:not(:disabled):hover {
-      background: var(--primary-hover);
+    .btn-outline {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #334155;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
-    .progress-track {
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    /* 퀴즈 설정 */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pill-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pill-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .voice-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .voice-select {
+      flex: 1;
+      min-width: 170px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .btn-voice-test {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 퀴즈 플레이 화면 */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .progress-bar {
       width: 100%;
-      height: 7px;
-      background: #f1f5f9;
+      height: 8px;
+      background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .progress-fill {
       height: 100%;
       background: linear-gradient(90deg, #10b981, #059669);
-      border-radius: 999px;
+      width: 0%;
       transition: width 0.25s ease;
     }
 
-    /* 제시어 박스 */
-    .prompt-box {
-      position: relative;
+    .question-box {
       text-align: center;
-      padding: 20px 16px;
-      margin-bottom: 16px;
+      padding: 20px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
       border-radius: 16px;
-      background: var(--surface-soft);
-      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+      position: relative;
     }
 
-    .prompt-meta {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+    .direction-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
       margin-bottom: 10px;
     }
 
-    .dir-badge {
-      padding: 3px 10px;
-      border-radius: 7px;
-      background: #fff;
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
-      color: #475569;
-    }
-
-    .btn-speak-lg {
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
-    }
-
-    .btn-speak-lg:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-speak-sm {
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary-hover);
-      border: 1px solid var(--primary-border);
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .btn-speak-sm:hover {
-      background: #d1fae5;
-    }
-
-    .prompt-word {
+    .question-word {
       font-size: 28px;
       font-weight: 800;
-      color: var(--text);
-      line-height: 1.35;
+      color: #0f172a;
       word-break: keep-all;
+      margin: 4px 0 8px;
     }
 
-    /* 4지선다 보기 */
+    .q-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
     .options-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 10px;
     }
 
-    @media (max-width: 620px) {
-      .options-grid {
-        grid-template-columns: 1fr;
-        gap: 8px;
-      }
-      .prompt-word {
-        font-size: 22px;
-      }
-      .header-inner {
-        padding: 8px 10px;
-        gap: 6px;
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .brand {
-        justify-content: space-between;
-        gap: 6px;
-        flex-wrap: nowrap;
-      }
-      .brand-title {
-        font-size: 14px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        flex: 1;
-        min-width: 0;
-      }
-      .total-badge, .sync-badge {
-        font-size: 10px;
-        padding: 2px 7px;
-        flex-shrink: 0;
-      }
-      .header-actions {
-        justify-content: space-between;
-        gap: 6px;
-        flex-wrap: nowrap;
-      }
-      .btn-add-primary {
-        padding: 6px 10px;
-        font-size: 12px;
-        flex-shrink: 0;
-      }
-      .nav-tabs {
-        flex: 1;
-        justify-content: stretch;
-      }
-      .nav-tab {
-        flex: 1;
-        text-align: center;
-        padding: 5px 8px;
-        font-size: 12px;
-      }
-      .main-container {
-        padding: 8px 10px 24px;
-      }
-      .setup-card {
-        padding: 10px 12px;
-        margin-bottom: 10px;
-      }
-      .quiz-card {
-        padding: 12px 12px;
-      }
-      .quiz-topbar {
-        padding-bottom: 8px;
-        margin-bottom: 8px;
-        gap: 6px;
-      }
-      .progress-track {
-        margin-bottom: 10px;
-      }
-      .prompt-box {
-        padding: 12px 10px;
-        margin-bottom: 10px;
-      }
-      .option-btn {
-        padding: 10px 12px;
-        gap: 10px;
-      }
-      .option-text {
-        font-size: 14px;
-      }
-      .shortcut-hint {
-        display: none;
-      }
-    }
-
     .option-btn {
-      width: 100%;
-      text-align: left;
-      padding: 14px;
-      border-radius: 13px;
-      border: 2px solid var(--border);
-      background: #fff;
       display: flex;
       align-items: center;
       gap: 12px;
-      transition: all 0.12s ease;
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--line);
+      background: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .option-btn:focus {
+      outline: none;
     }
 
     @media (hover: hover) {
-      .option-btn:hover:not(:disabled) {
+      .option-btn:not(:disabled):hover {
         border-color: var(--primary);
-        background: #f0fdf9;
+        background: var(--primary-soft);
       }
-    }
-
-    .option-btn:disabled {
-      cursor: default;
     }
 
     .option-num {
@@ -654,522 +349,218 @@
       border-radius: 8px;
       background: #f1f5f9;
       color: #475569;
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
       flex-shrink: 0;
     }
 
-    .option-text {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.35;
-      word-break: keep-all;
-    }
-
     .option-btn.correct {
-      border-color: #10b981;
-      background: #ecfdf5;
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
     }
 
     .option-btn.correct .option-num {
-      background: #059669;
-      color: #fff;
-    }
-
-    .option-btn.wrong {
-      border-color: #f43f5e;
-      background: #fff1f2;
-    }
-
-    .option-btn.wrong .option-num {
-      background: #e11d48;
-      color: #fff;
-    }
-
-    .option-btn.dimmed {
-      opacity: 0.55;
-      background: #f8fafc;
-    }
-
-    /* 피드백 & 1.5초 카운트다운 게이지 */
-    .feedback-box {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-    }
-
-    .feedback-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .feedback-msg {
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .feedback-msg.ok {
-      color: #047857;
-    }
-
-    .feedback-msg.err {
-      color: #be123c;
-    }
-
-    .countdown-track {
-      margin-top: 10px;
-      width: 100%;
-      height: 6px;
-      background: #d1fae5;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .countdown-fill {
-      height: 100%;
-      width: 100%;
-      background: #059669;
-      border-radius: 999px;
-    }
-
-    @keyframes shrinkCountdown {
-      from { width: 100%; }
-      to { width: 0%; }
-    }
-
-    .run-countdown {
-      animation: shrinkCountdown 1s linear forwards;
-    }
-
-    .shortcut-hint {
-      margin-top: 10px;
-      text-align: right;
-      font-size: 11px;
-      color: #94a3b8;
-    }
-
-    /* 결과 화면 */
-    .result-card {
-      padding: 26px 20px;
-      text-align: center;
-    }
-
-    .result-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      max-width: 460px;
-      margin: 18px auto;
-    }
-
-    .stat-box {
-      padding: 14px 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-    }
-
-    .stat-box .lbl {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .stat-box .val {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary-hover);
-      margin-top: 4px;
-    }
-
-    .wrong-list {
-      max-height: 250px;
-      overflow-y: auto;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin: 10px 0 18px;
-      text-align: left;
-    }
-
-    .wrong-item {
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid #f1f5f9;
-    }
-
-    .wrong-item:last-child {
-      border-bottom: none;
-    }
-
-    .result-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .result-actions button {
-      flex: 1;
-      min-width: 180px;
-      padding: 13px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .btn-retry-wrong {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-new-quiz {
       background: var(--primary);
       color: #fff;
     }
 
-    /* 단어장 탭 */
-    .db-card {
-      padding: 18px 20px;
-      margin-bottom: 14px;
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
     }
 
-    .db-header {
+    .option-btn.wrong .option-num {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid #f1f5f9;
-    }
-
-    .inline-add-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .inline-add-row {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
     }
 
-    .inline-add-row input {
+    .feedback-bar.ok { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #a7f3d0; }
+    .feedback-bar.bad { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+
+    .shortcut-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* 단어장 탭 */
+    .quick-add-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+
+    .quick-add-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .field-input {
       flex: 1;
-      min-width: 160px;
-      padding: 9px 12px;
-      border-radius: 9px;
+      min-width: 140px;
+      padding: 10px 12px;
       border: 1px solid #cbd5e1;
-      font-size: 13px;
+      border-radius: 10px;
+      font-size: 14px;
       background: #fff;
     }
 
-    .search-row {
+    .toolbar-row {
       display: flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
-      gap: 6px;
       margin-bottom: 12px;
     }
 
-    .search-input {
-      flex: 1;
-      min-width: 200px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    .sort-toggle-group {
-      display: inline-flex;
-      background: #f1f5f9;
-      padding: 3px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      gap: 2px;
-    }
-
-    .sort-btn {
-      padding: 5px 10px;
-      border-radius: 7px;
+    .filter-chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
       font-size: 12px;
       font-weight: 700;
-      color: var(--text-muted);
-      transition: all 0.12s;
+      color: #475569;
       white-space: nowrap;
     }
 
-    .sort-btn.active {
-      background: #fff;
-      color: var(--primary-hover);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    .filter-chip.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
     }
 
     .word-list {
-      max-height: 440px;
+      max-height: 520px;
       overflow-y: auto;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
     }
 
-    .word-row {
-      padding: 10px 14px;
+    .word-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
+      padding: 11px 12px;
       border-bottom: 1px solid #f1f5f9;
+      background: #fff;
     }
 
-    .word-row:last-child {
-      border-bottom: none;
-    }
-
-    .word-row:hover {
-      background: #f8fafc;
-    }
+    .word-item:last-child { border-bottom: none; }
 
     .word-idx {
-      font-size: 11px;
-      font-weight: 700;
-      color: #94a3b8;
-      min-width: 30px;
-    }
-
-    .badge-tag {
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 10px;
-      font-weight: 800;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-
-    .badge-newset {
-      background: var(--blue-light);
-      color: var(--blue);
-      border: 1px solid var(--blue-border);
-    }
-
-    .badge-custom {
-      background: var(--amber-light);
-      color: var(--amber);
-      border: 1px solid var(--amber-border);
-    }
-
-    .badge-edited {
-      background: var(--indigo-light);
-      color: var(--indigo);
-      border: 1px solid var(--indigo-border);
-    }
-
-    .badge-wrong {
-      background: var(--danger-light);
-      color: var(--danger);
-      border: 1px solid var(--danger-border);
-    }
-
-    .row-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .btn-row-edit {
-      padding: 5px 9px;
-      border-radius: 7px;
-      color: var(--indigo);
-      background: var(--indigo-light);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .btn-row-edit:hover {
-      background: #e0e7ff;
-    }
-
-    .btn-del-word {
-      padding: 5px 9px;
-      border-radius: 7px;
-      color: #94a3b8;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .btn-del-word:hover {
-      background: var(--danger-light);
-      color: var(--danger);
-    }
-
-    .db-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn-outline {
-      padding: 8px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: #fff;
+      min-width: 38px;
       font-size: 12px;
       font-weight: 700;
-      color: #334155;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    .btn-speak-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px;
     }
 
-    .btn-outline:hover {
-      background: #f8fafc;
-    }
-
-    .btn-danger-outline {
-      padding: 8px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--danger-border);
-      background: var(--danger-light);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--danger);
-    }
+    .word-main { flex: 1; min-width: 0; }
+    .word-vn { font-weight: 800; font-size: 15px; color: #0f172a; }
+    .word-ko { font-size: 13px; color: #64748b; }
 
     /* 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.55);
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.48);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .modal-backdrop.hidden {
-      display: none !important;
-      pointer-events: none !important;
-    }
-
     .modal-box {
+      width: 100%;
+      max-width: 480px;
       background: #fff;
       border-radius: 18px;
-      border: 1px solid var(--border);
-      max-width: 480px;
-      width: 100%;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
       overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
     }
 
     .modal-head {
-      padding: 14px 18px;
-      background: var(--surface-soft);
-      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .modal-body {
-      padding: 16px 18px;
-    }
+    .modal-body { padding: 16px; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field-group label { font-size: 12px; font-weight: 700; color: #475569; }
 
-    .modal-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-    }
-
-    .modal-tab-btn {
-      padding: 7px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #475569;
-    }
-
-    .modal-tab-btn.active {
-      background: #fff;
-      color: var(--primary-hover);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-    }
-
-    .field-group {
-      margin-bottom: 12px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 4px;
-    }
-
-    .field-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      font-size: 14px;
-    }
-
-    .edit-modal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid #f1f5f9;
-    }
-
-    /* 토스트 알림 */
-    .toast-wrap {
+    /* 토스트 */
+    #toast {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-    }
-
-    .toast-item {
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
       background: #0f172a;
       color: #fff;
-      padding: 10px 15px;
-      border-radius: 10px;
-      border-left: 4px solid #10b981;
+      padding: 10px 16px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      white-space: nowrap;
     }
+    #toast.error { background: var(--danger); }
 
-    .toast-item.error {
-      background: #be123c;
-      border-left-color: #fda4af;
+    /* 모바일 한 화면 최적화 */
+    @media (max-width: 620px) {
+      .app-header { padding: 8px 12px; }
+      .header-inner { gap: 6px; }
+      .app-title { font-size: 15px; }
+      .badge { font-size: 11px; padding: 3px 8px; }
+      .nav-tab { padding: 6px 10px; font-size: 12px; }
+      .btn-add-primary { padding: 6px 10px; font-size: 12px; }
+      .container { padding: 10px; }
+      .card { padding: 12px; border-radius: 14px; }
+      .question-box { padding: 14px 10px; margin-bottom: 10px; }
+      .question-word { font-size: 23px; margin: 2px 0 4px; }
+      .options-grid { gap: 8px; }
+      .option-btn { padding: 11px 12px; font-size: 14px; border-radius: 12px; }
+      .shortcut-hint { display: none; }
     }
   </style>
 </head>
@@ -1178,2454 +569,867 @@
   <!-- 상단 헤더 -->
   <header class="app-header">
     <div class="header-inner">
-      <div class="brand">
-        <span class="brand-title">🇻🇳 나만의 베트남어 단어 퀴즈 (424+)</span>
-        <span id="header-total-badge" class="total-badge">총 424개</span>
-        <span id="cloud-sync-badge" class="sync-badge">동기화 중...</span>
-      </div>
-
-      <div class="header-actions">
-        <button type="button" id="open-modal-btn" class="btn-add-primary">+ 새 단어 추가</button>
-        <div class="nav-tabs">
-          <button type="button" id="tab-quiz-btn" class="nav-tab active">🎯 퀴즈 풀기</button>
-          <button type="button" id="tab-db-btn" class="nav-tab">📚 단어장 (424)</button>
+      <div class="header-top">
+        <div class="brand-row">
+          <h1 class="app-title">🇻🇳 베트남어 단어 퀴즈</h1>
+          <span id="header-total-badge" class="badge badge-green">총 0개</span>
         </div>
+        <button type="button" id="sync-status-badge" class="badge badge-sync" title="눌러서 시트와 즉시 동기화">☁️ 연결 중...</button>
+      </div>
+      <div class="header-actions">
+        <div class="nav-tabs">
+          <button type="button" id="tab-quiz" class="nav-tab active">🎯 퀴즈 풀기</button>
+          <button type="button" id="tab-db" class="nav-tab">📚 단어장 (0)</button>
+        </div>
+        <button type="button" id="btn-open-add-modal" class="btn-add-primary">+ 새 단어 추가</button>
       </div>
     </div>
   </header>
 
-  <!-- 토스트 알림 -->
-  <div id="toast-wrap" class="toast-wrap"></div>
+  <main class="container">
+    <!-- 1) 퀴즈 설정 화면 -->
+    <section id="view-setup" class="card">
+      <h2 style="margin:0 0 4px; font-size:18px;">퀴즈 설정</h2>
+      <p style="margin:0; font-size:13px; color:#64748b;">문항 수와 출제 방향을 고르고 바로 시작하세요.</p>
 
-  <!-- 1) 새 단어 추가 모달 -->
-  <div id="add-modal" class="modal-backdrop hidden">
+      <div class="setup-grid">
+        <div>
+          <div style="font-size:12px; font-weight:800; color:#475569;">출제 방향</div>
+          <div class="pill-group" id="dir-group">
+            <button type="button" class="pill-btn active" data-dir="MIXED">무작위 섞기</button>
+            <button type="button" class="pill-btn" data-dir="VN_TO_KO">베트남어 → 뜻</button>
+            <button type="button" class="pill-btn" data-dir="KO_TO_VN">뜻 → 베트남어</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12px; font-weight:800; color:#475569;">문항 수</div>
+          <div class="pill-group" id="count-group">
+            <button type="button" class="pill-btn active" data-count="30">30문제</button>
+            <button type="button" class="pill-btn" data-count="50">50문제</button>
+            <button type="button" class="pill-btn" data-count="100">100문제</button>
+            <button type="button" class="pill-btn" data-count="ALL">전체 무작위</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-controls">
+        <span style="font-size:12px; font-weight:800; color:#475569;">🔊 발음 음성:</span>
+        <select id="voice-select" class="voice-select">
+          <option value="">자동 (남부 Linh / 온라인 음성)</option>
+        </select>
+        <button type="button" id="btn-test-voice" class="btn-voice-test">▶ 테스트</button>
+        <button type="button" id="btn-open-ai-tts" class="btn-outline" style="padding:6px 10px;">✨ AI 음성 설정</button>
+      </div>
+
+      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" id="btn-start-quiz" class="btn-add-primary" style="flex:1; padding:13px; font-size:15px;">퀴즈 시작하기</button>
+        <button type="button" id="btn-start-wrong-quiz" class="btn-outline" style="padding:13px;">오답 노트 퀴즈 (<span id="wrong-count-label">0</span>)</button>
+      </div>
+    </section>
+
+    <!-- 2) 퀴즈 진행 화면 -->
+    <section id="view-quiz" class="card hidden">
+      <div class="quiz-meta">
+        <span id="quiz-progress-text">1 / 30</span>
+        <span>정답 <strong id="quiz-score-text" style="color:var(--primary);">0</strong></span>
+        <button type="button" id="btn-quit-quiz" class="btn-outline" style="padding:4px 10px; font-size:12px;">나가기</button>
+      </div>
+      <div class="progress-bar"><div id="quiz-progress-fill" class="progress-fill"></div></div>
+
+      <div class="question-box">
+        <div id="question-dir-tag" class="direction-tag">베트남어 → 한국어 뜻</div>
+        <div id="question-word" class="question-word">...</div>
+        <div class="q-actions">
+          <button type="button" id="btn-speak-question" class="btn-voice-test">🔊 발음 듣기</button>
+          <button type="button" id="btn-edit-current" class="btn-outline" style="padding:5px 10px; font-size:12px;">✏️ 수정</button>
+        </div>
+      </div>
+
+      <div id="options-grid" class="options-grid"></div>
+
+      <div id="feedback-bar" class="feedback-bar hidden">
+        <span id="feedback-text"></span>
+        <button type="button" id="btn-next-question" class="btn-add-primary" style="padding:6px 12px; font-size:12px;">다음 문제 →</button>
+      </div>
+
+      <div class="shortcut-hint">단축키: 1~4 보기 선택 · Enter 다음 문제 · R 발음 듣기</div>
+    </section>
+
+    <!-- 3) 퀴즈 결과 화면 -->
+    <section id="view-result" class="card hidden" style="text-align:center;">
+      <h2 style="margin:0 0 8px;">🎉 퀴즈 완료!</h2>
+      <p id="result-summary" style="font-size:16px; font-weight:700; color:var(--primary-dark);"></p>
+      <div style="display:flex; justify-content:center; gap:10px; margin-top:16px; flex-wrap:wrap;">
+        <button type="button" id="btn-restart-quiz" class="btn-add-primary">다시 풀기</button>
+        <button type="button" id="btn-back-setup" class="btn-outline">설정으로</button>
+      </div>
+    </section>
+
+    <!-- 4) 단어장 관리 화면 -->
+    <section id="view-db" class="card hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div>
+          <h2 style="margin:0; font-size:18px;">저장된 단어장 (<span id="db-total-count" style="color:var(--primary);">0</span>개)</h2>
+          <p style="margin:2px 0 0; font-size:12px; color:#64748b;">구글 시트와 양방향으로 자동 동기화됩니다.</p>
+        </div>
+        <button type="button" id="btn-db-add-modal" class="btn-add-primary">+ 일괄/상세 추가</button>
+      </div>
+
+      <div class="quick-add-box">
+        <div style="font-size:12px; font-weight:800; color:#334155;">⚡ 빠른 단어 추가 (Enter로 바로 등록)</div>
+        <div class="quick-add-row">
+          <input type="text" id="quick-vn" class="field-input" placeholder="베트남어 단어/표현" />
+          <input type="text" id="quick-ko" class="field-input" placeholder="한국어 뜻" />
+          <button type="button" id="btn-quick-add" class="btn-add-primary">추가</button>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <input type="text" id="db-search" class="field-input" placeholder="베트남어 또는 한국어 뜻 검색..." style="min-width:160px;" />
+        <button type="button" id="btn-toggle-sort" class="filter-chip active">⬇️ 최신순</button>
+        <button type="button" class="filter-chip active" data-filter="all">전체</button>
+        <button type="button" class="filter-chip" data-filter="custom">추가/수정됨</button>
+        <button type="button" class="filter-chip" data-filter="wrong">오답 노트</button>
+      </div>
+
+      <div id="word-list" class="word-list"></div>
+    </section>
+  </main>
+
+  <!-- 모달 1: 단어 추가/수정 -->
+  <div id="word-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-head">
-        <strong style="font-size:15px;">새 단어 데이터베이스에 추가</strong>
-        <button type="button" id="close-modal-btn" style="font-size:18px; color:#64748b; padding:4px 8px;">✕</button>
+        <strong id="word-modal-title" style="font-size:15px;">새 단어 추가</strong>
+        <button type="button" id="close-word-modal" style="font-size:18px; color:#64748b; padding:4px 8px;">✕</button>
       </div>
       <div class="modal-body">
-        <div class="modal-tabs">
-          <button type="button" id="modal-tab-single" class="modal-tab-btn active">1개씩 추가</button>
-          <button type="button" id="modal-tab-bulk" class="modal-tab-btn">여러 개 일괄 붙여넣기</button>
+        <div class="field-group">
+          <label for="modal-vn">베트남어</label>
+          <input type="text" id="modal-vn" class="field-input" placeholder="예: xin chào" />
         </div>
-
-        <div id="single-add-panel">
-          <div class="field-group">
-            <label for="input-vn">베트남어 단어 / 표현</label>
-            <input type="text" id="input-vn" class="field-input" placeholder="예: Cà phê sữa đá" autocomplete="off" />
-          </div>
-          <div class="field-group">
-            <label for="input-ko">한국어 뜻</label>
-            <input type="text" id="input-ko" class="field-input" placeholder="예: 연유 아이스 커피" autocomplete="off" />
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:14px;">
-            <span style="font-size:11px; color:#64748b;">Enter 키로 연속 빠르게 입력할 수 있습니다.</span>
-            <button type="button" id="btn-save-single" class="btn-add-primary" style="padding:9px 16px;">저장하기</button>
-          </div>
+        <div class="field-group">
+          <label for="modal-ko">한국어 뜻</label>
+          <input type="text" id="modal-ko" class="field-input" placeholder="예: 안녕하세요" />
         </div>
-
-        <div id="bulk-add-panel" class="hidden">
-          <div class="field-group">
-            <label for="input-bulk">"베트남어, 한국어 뜻" 또는 탭/하이픈 구분 줄바꿈 입력</label>
-            <textarea id="input-bulk" class="field-input" rows="5" placeholder="Xin chào, 안녕하세요&#10;Cảm ơn, 감사합니다&#10;Tạm biệt - 안녕히 가세요"></textarea>
-          </div>
-          <div style="display:flex; justify-content:flex-end; gap:8px;">
-            <button type="button" id="cancel-bulk-btn" class="btn-outline">닫기</button>
-            <button type="button" id="save-bulk-btn" class="btn-add-primary" style="padding:9px 16px;">일괄 등록하기</button>
+        <div id="bulk-wrap" class="field-group">
+          <label for="modal-bulk">또는 여러 줄 일괄 붙여넣기 (탭/쉼표/하이픈 구분)</label>
+          <textarea id="modal-bulk" class="field-input" rows="4" placeholder="cảm ơn - 감사합니다&#10;tạm biệt - 안녕히 가세요"></textarea>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px;">
+          <button type="button" id="btn-modal-delete" class="btn-outline hidden" style="color:var(--danger); border-color:#fecaca;">삭제</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" id="btn-modal-cancel" class="btn-outline">취소</button>
+            <button type="button" id="btn-modal-save" class="btn-add-primary">저장하기</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 2) 단어 실시간 수정 모달 (퀴즈 중 / 단어장에서 공통 사용) -->
-  <div id="edit-modal" class="modal-backdrop hidden">
+  <!-- 모달 2: AI 음성 API 설정 -->
+  <div id="ai-tts-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-head">
-        <strong style="font-size:15px;">✏️ 단어 / 뜻 수정하기</strong>
-        <button type="button" id="close-edit-modal-btn" style="font-size:18px; color:#64748b; padding:4px 8px;">✕</button>
+        <strong style="font-size:15px;">✨ AI 자연스러운 음성 API 설정</strong>
+        <button type="button" id="close-ai-tts-btn" style="font-size:18px; color:#64748b; padding:4px 8px;">✕</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:12px; color:#64748b; margin-bottom:12px;">
-          오타나 뜻을 고치면 단어장 DB에 영구 저장되며, 현재 출제 중인 문제 화면에도 즉시 반영됩니다.
+        <p style="font-size:12px; color:#64748b; margin-top:0;">
+          입력한 API 키는 외부 서버에 전송되지 않고 <strong>현재 기기 브라우저에만</strong> 안전하게 저장됩니다.
         </p>
         <div class="field-group">
-          <label for="edit-input-vn">베트남어 단어 / 표현</label>
-          <input type="text" id="edit-input-vn" class="field-input" autocomplete="off" />
+          <label for="ai-tts-provider">AI 음성 제공사</label>
+          <select id="ai-tts-provider" class="field-input">
+            <option value="none">사용 안 함 (기본 브라우저/온라인 음성)</option>
+            <option value="openai">OpenAI TTS (자연스럽고 저렴함)</option>
+            <option value="elevenlabs">ElevenLabs (최고 품질 원어민 억양)</option>
+          </select>
         </div>
         <div class="field-group">
-          <label for="edit-input-ko">한국어 뜻</label>
-          <input type="text" id="edit-input-ko" class="field-input" autocomplete="off" />
+          <label for="ai-tts-apikey">API Key</label>
+          <input type="password" id="ai-tts-apikey" class="field-input" placeholder="sk-... 또는 xi-..." autocomplete="off" />
         </div>
-
-        <div class="edit-modal-footer">
-          <button type="button" id="btn-delete-in-edit" class="btn-danger-outline">이 단어 삭제</button>
+        <div class="field-group">
+          <label for="ai-tts-voice">음성 이름 / Voice ID (선택)</label>
+          <input type="text" id="ai-tts-voice" class="field-input" placeholder="OpenAI: nova, alloy / ElevenLabs: Voice ID" autocomplete="off" />
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:16px;">
+          <button type="button" id="btn-test-ai-tts" class="btn-voice-test">▶ 현재 설정 테스트</button>
           <div style="display:flex; gap:8px;">
-            <button type="button" id="btn-cancel-edit" class="btn-outline">취소</button>
-            <button type="button" id="btn-save-edit" class="btn-add-primary" style="padding:9px 16px;">수정 완료</button>
+            <button type="button" id="btn-cancel-ai-tts" class="btn-outline">닫기</button>
+            <button type="button" id="btn-save-ai-tts" class="btn-add-primary">저장하기</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 메인 영역 -->
-  <main class="main-container">
-
-    <!-- 1. 퀴즈 풀기 탭 -->
-    <section id="section-quiz">
-      <div class="card setup-card">
-        <div class="setup-grid">
-          <div class="setup-row">
-            <span class="setup-label">출제 범위:</span>
-            <button type="button" id="pool-all-btn" class="pill-btn pool-btn active" data-pool="ALL">전체 단어 (424+)</button>
-            <button type="button" id="pool-newset-btn" class="pill-btn pool-btn" data-pool="NEWSET">새 단어장2만 (101개)</button>
-            <button type="button" id="pool-custom-btn" class="pill-btn pool-btn" data-pool="CUSTOM">직접 추가한 단어만</button>
-            <button type="button" id="pool-wrong-btn" class="pill-btn pool-btn" data-pool="WRONG">틀린 문제 복습 (0)</button>
-          </div>
-
-          <div class="setup-row">
-            <span class="setup-label">퀴즈 방향:</span>
-            <button type="button" class="pill-btn dir-btn active" data-dir="VN_TO_KO">베트남어 → 한국어 뜻</button>
-            <button type="button" class="pill-btn dir-btn" data-dir="KO_TO_VN">한국어 뜻 → 베트남어</button>
-            <button type="button" class="pill-btn dir-btn" data-dir="MIXED">랜덤 혼합</button>
-          </div>
-
-          <div class="setup-row">
-            <span class="setup-label">문항 수:</span>
-            <button type="button" class="pill-btn count-btn active" data-count="30">30문제</button>
-            <button type="button" class="pill-btn count-btn" data-count="50">50문제</button>
-            <button type="button" class="pill-btn count-btn" data-count="100">100문제</button>
-            <button type="button" class="pill-btn count-btn" data-count="ALL">전체 무작위</button>
-          </div>
-
-          <div class="setup-footer">
-            <div class="checkbox-group">
-              <label class="checkbox-label">
-                <input type="checkbox" id="chk-auto-advance" checked />
-                <span>정답 시 음성 후 1초 자동 넘김</span>
-              </label>
-              <label class="checkbox-label">
-                <input type="checkbox" id="chk-auto-tts" checked />
-                <span>문제 자동 발음</span>
-              </label>
-            </div>
-
-            <div class="voice-controls">
-              <span style="font-size:12px; font-weight:800; color:#475569;">🔊 남부 발음 음성:</span>
-              <select id="voice-select" class="voice-select">
-                <option value="">자동 (남부 Linh / 온라인 음성)</option>
-              </select>
-              <button type="button" id="btn-test-voice" class="btn-voice-test">▶ 테스트</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 진행 중 퀴즈 카드 -->
-      <div id="quiz-active-card" class="card quiz-card">
-        <div class="quiz-topbar">
-          <div class="quiz-stats">
-            <span id="quiz-counter" class="progress-pill">문제 1 / 20</span>
-            <span class="score-text">정답 <strong id="quiz-score">0</strong></span>
-            <span id="quiz-streak" class="streak-pill hidden">연속 정답 🔥 2</span>
-          </div>
-          <div class="quiz-top-actions">
-            <button type="button" id="btn-edit-current-word" class="btn-edit-word" title="현재 출제된 단어의 오타나 뜻 수정">✏️ 수정</button>
-            <button type="button" id="btn-shuffle-quiz" class="btn-shuffle">🔀 새로 섞기</button>
-            <button type="button" id="btn-next-top" class="btn-next" disabled>다음 문제 →</button>
-          </div>
-        </div>
-
-        <div class="progress-track">
-          <div id="quiz-progress-fill" class="progress-fill" style="width:5%;"></div>
-        </div>
-
-        <div class="prompt-box">
-          <div class="prompt-meta">
-            <span id="quiz-dir-badge" class="dir-badge">베트남어 → 한국어 뜻</span>
-            <button type="button" id="btn-speak-prompt" class="btn-speak-lg">🔊 발음 듣기</button>
-          </div>
-          <div id="quiz-prompt-word" class="prompt-word">thể thao</div>
-        </div>
-
-        <div id="options-grid" class="options-grid"></div>
-
-        <div id="feedback-box" class="feedback-box hidden">
-          <div class="feedback-row">
-            <div id="feedback-msg" class="feedback-msg"></div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <button type="button" id="btn-edit-in-feedback" class="btn-edit-word">✏️ 뜻/오타 수정</button>
-              <button type="button" id="btn-next-inline" class="btn-next">다음 문제 →</button>
-            </div>
-          </div>
-          <div id="countdown-track" class="countdown-track hidden">
-            <div id="countdown-fill" class="countdown-fill"></div>
-          </div>
-        </div>
-
-        <div class="shortcut-hint">단축키: 숫자 1~4 보기 선택 · Enter 또는 Space 다음 문제</div>
-      </div>
-
-      <!-- 퀴즈 결과 카드 -->
-      <div id="quiz-result-card" class="card result-card hidden">
-        <div id="result-emoji" style="font-size:44px; margin-bottom:6px;">🎉</div>
-        <h2 style="font-size:22px; font-weight:800;">퀴즈 완료!</h2>
-        <p id="result-sub" style="font-size:13px; color:#64748b; margin-top:4px;">학습 결과를 확인해 보세요.</p>
-
-        <div class="result-grid">
-          <div class="stat-box">
-            <div class="lbl">점수</div>
-            <div id="res-score" class="val">0 / 20</div>
-          </div>
-          <div class="stat-box">
-            <div class="lbl">정답률</div>
-            <div id="res-accuracy" class="val">0%</div>
-          </div>
-          <div class="stat-box">
-            <div class="lbl">오답 수</div>
-            <div id="res-wrong-num" class="val" style="color:var(--danger);">0개</div>
-          </div>
-        </div>
-
-        <div style="text-align:left; font-size:13px; font-weight:800; color:#334155;">
-          틀린 문제 복습 (<span id="res-wrong-count">0</span>개)
-        </div>
-        <div id="wrong-list" class="wrong-list"></div>
-
-        <div class="result-actions">
-          <button type="button" id="btn-retry-wrong" class="btn-retry-wrong hidden">틀린 문제만 다시 풀기</button>
-          <button type="button" id="btn-restart-from-result" class="btn-new-quiz">새 퀴즈 시작</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. 단어장 탭 -->
-    <section id="section-db" class="hidden">
-      <div class="card db-card">
-        <div class="db-header">
-          <div>
-            <h2 style="font-size:16px; font-weight:800;">저장된 단어장 (<span id="db-count-text" style="color:var(--primary);">424</span>개)</h2>
-            <p style="font-size:12px; color:#64748b; margin-top:2px;">오타 교정 완료 424개 + 직접 추가/수정한 단어가 브라우저에 영구 저장됩니다.</p>
-          </div>
-          <button type="button" id="btn-db-open-modal" class="btn-add-primary">+ 일괄/상세 추가</button>
-        </div>
-
-        <!-- 상단 빠른 추가 바 -->
-        <div class="inline-add-box">
-          <div style="font-size:12px; font-weight:800; color:#334155; margin-bottom:6px;">✍️ 빠른 단어 추가 (Enter로 바로 등록)</div>
-          <div class="inline-add-row">
-            <input type="text" id="inline-input-vn" placeholder="베트남어 단어/표현" autocomplete="off" />
-            <input type="text" id="inline-input-ko" placeholder="한국어 뜻" autocomplete="off" />
-            <button type="button" id="btn-inline-add" class="btn-add-primary" style="padding:9px 16px;">추가</button>
-          </div>
-        </div>
-
-        <!-- 검색 및 필터 -->
-        <div class="search-row">
-          <input type="text" id="db-search-input" class="search-input" placeholder="베트남어 또는 한국어 뜻 검색..." />
-          <div class="sort-toggle-group" role="group" aria-label="단어 정렬 순서">
-            <button type="button" id="sort-latest-btn" class="sort-btn active" data-sort="LATEST">최신순</button>
-            <button type="button" id="sort-index-btn" class="sort-btn" data-sort="INDEX">번호순</button>
-          </div>
-          <button type="button" id="filter-all-btn" class="pill-btn db-filter-btn active" data-filter="ALL">전체</button>
-          <button type="button" id="filter-newset-btn" class="pill-btn db-filter-btn" data-filter="NEWSET">새 단어장2 (101)</button>
-          <button type="button" id="filter-custom-btn" class="pill-btn db-filter-btn" data-filter="CUSTOM">추가/수정됨</button>
-          <button type="button" id="filter-wrong-btn" class="pill-btn db-filter-btn" data-filter="WRONG">오답 노트</button>
-        </div>
-
-        <div id="word-list-box" class="word-list"></div>
-      </div>
-
-      <!-- 하단 백업 및 복원 섹션 -->
-      <div class="card db-card">
-        <div class="db-header" style="border-bottom:none; padding-bottom:4px; margin-bottom:8px;">
-          <div>
-            <h3 style="font-size:15px; font-weight:800;">💾 데이터 백업 및 복원 (JSON · CSV)</h3>
-            <p style="font-size:12px; color:#64748b; margin-top:2px;">다른 기기(PC ↔ 스마트폰)로 단어장을 옮기거나 안전하게 파일로 백업할 수 있습니다.</p>
-          </div>
-        </div>
-        <div class="db-tools">
-          <button type="button" id="btn-export-json" class="btn-outline">📥 JSON 백업 다운로드</button>
-          <button type="button" id="btn-export-csv" class="btn-outline">📊 CSV 다운로드</button>
-          <label class="btn-outline" style="cursor:pointer;">
-            <span>📤 백업 파일 합치기 (.json / .csv)</span>
-            <input type="file" id="file-import-input" accept=".json,.csv,.txt" class="hidden" />
-          </label>
-          <button type="button" id="btn-reset-db" class="btn-danger-outline">기본 424단어로 초기화</button>
-        </div>
-      </div>
-    </section>
-
-  </main>
+  <div id="toast" class="hidden"></div>
 
   <script>
     (function() {
-      "use strict";
-
-      // =========================================================================
-      // 0. 구글 스프레드시트(Google Apps Script) 서버 동기화 설정
-      // =========================================================================
       var GAS_URL = "https://script.google.com/macros/s/AKfycbyGXYYO9hlQQ4IxiNfrJzJ5cm-wPsuV88--aGTtnR-Wf0pteNrEYUAJbPvc8O2otR11/exec";
-      var cloudReady = false;
+      var STORAGE_KEY = "vn_vocab_db_v3";
+      var WRONG_KEY = "vn_vocab_wrong_v2";
+      var VOICE_KEY = "vn_selected_voice_v2";
+      var AI_TTS_KEY = "vn_ai_tts_config_v1";
 
-      function setSyncStatus(mode, text) {
-        var el = document.getElementById("cloud-sync-badge");
-        if (!el) return;
-        el.className = "sync-badge";
-        if (mode === "synced") {
-          el.classList.add("synced");
-          el.textContent = text || ("☁️ 시트 동기화됨 (" + wordDB.length + "개)");
-        } else if (mode === "offline") {
-          el.classList.add("offline");
-          el.textContent = text || "오프라인 캐시";
-        } else {
-          el.textContent = text || "동기화 중...";
+      var DEFAULT_WORDS = [
+        { id: "d1", vn: "thể thao", ko: "스포츠, 운동" },
+        { id: "d2", vn: "lối vào", ko: "입구" },
+        { id: "d3", vn: "chơi", ko: "놀다, (운동·악기 등을) 하다" },
+        { id: "d4", vn: "đi bộ", ko: "걷다, 산책하다" },
+        { id: "d5", vn: "xin chào", ko: "안녕하세요" },
+        { id: "d6", vn: "cảm ơn", ko: "감사합니다" },
+        { id: "d7", vn: "tạm biệt", ko: "안녕히 가세요" },
+        { id: "d8", vn: "bao nhiêu tiền vậy?", ko: "얼마인가요?" },
+        { id: "d9", vn: "ảnh hưởng", ko: "영향" },
+        { id: "d10", vn: "ước", ko: "소원, 바라다" },
+        { id: "d11", vn: "sừng", ko: "뿔" },
+        { id: "d12", vn: "bạn khỏe không?", ko: "잘 지내세요?" }
+      ];
+
+      var wordDB = [];
+      var wrongSet = new Set();
+      var dbFilter = "all";
+      var dbSortMode = "newest"; // newest | oldest
+      var selectedVoiceName = "";
+      var aiTtsConfig = { provider: "none", apiKey: "", voiceId: "" };
+      var aiAudioCache = {};
+      var fallbackAudio = null;
+      var editingTarget = null;
+      var autoNextTimer = null;
+      var toastTimer = null;
+
+      var quiz = {
+        direction: "MIXED",
+        count: "30",
+        pool: [],
+        index: 0,
+        score: 0,
+        answered: false,
+        currentItem: null,
+        currentDir: "VN_TO_KO"
+      };
+
+      function safeGetStorage(k) {
+        try { return localStorage.getItem(k); } catch (e) { return null; }
+      }
+      function safeSetStorage(k, v) {
+        try { localStorage.setItem(k, v); } catch (e) {}
+      }
+
+      function showToast(msg, isErr) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.className = isErr ? "error" : "";
+        el.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() { el.classList.add("hidden"); }, 2600);
+      }
+
+      function setSyncBadge(text, syncing) {
+        var b = document.getElementById("sync-status-badge");
+        b.textContent = text;
+        if (syncing) b.classList.add("syncing");
+        else b.classList.remove("syncing");
+      }
+
+      function loadLocal() {
+        var raw = safeGetStorage(STORAGE_KEY);
+        if (raw) {
+          try {
+            var arr = JSON.parse(raw);
+            if (Array.isArray(arr) && arr.length > 0) wordDB = arr;
+          } catch (e) {}
         }
-      }
-
-      function makeDocId(vnText) {
-        var raw = String(vnText || "").trim().toLowerCase();
-        var hash = 0;
-        for (var i = 0; i < raw.length; i++) {
-          hash = ((hash << 5) - hash) + raw.charCodeAt(i);
-          hash |= 0;
-        }
-        return "w_" + Math.abs(hash).toString(36) + "_" + raw.replace(/[^a-z0-9]/g, "").slice(0, 12);
-      }
-
-      async function postToGas(payload) {
-        // Apps Script CORS 우회를 위해 text/plain 헤더로 전송
-        var res = await fetch(GAS_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        return res;
-      }
-
-      async function seedDefaultVocabToCloud() {
-        try {
-          setSyncStatus("syncing", "시트 초기 등록 중...");
-          var baseTime = Date.now();
-          var seeded = DEFAULT_VOCAB.map(function(item, idx) {
-            var ts = baseTime - (DEFAULT_VOCAB.length - idx);
+        if (wordDB.length === 0) {
+          var now = Date.now();
+          wordDB = DEFAULT_WORDS.map(function(w, i) {
             return {
-              id: makeDocId(item.vn),
-              vn: item.vn,
-              ko: item.ko,
-              isCustom: false,
-              isEdited: false,
-              isNewSet: idx >= NEWSET_START_INDEX,
-              origIndex: idx + 1,
-              createdAt: ts,
-              updatedAt: ts
+              id: w.id, vn: w.vn, ko: w.ko,
+              isCustom: false, isEdited: false, isNewSet: false,
+              origIndex: i + 1, createdAt: now - (DEFAULT_WORDS.length - i) * 1000, updatedAt: now
             };
           });
-          await postToGas({ action: "seed", words: seeded });
-          wordDB = seeded;
-          saveData();
-          cloudReady = true;
-          setSyncStatus("synced", "☁️ 시트 동기화됨 (" + wordDB.length + "개)");
-          showToast("기본 424개 단어를 구글 시트 서버에 등록했습니다!");
-          if (!document.getElementById("section-db").classList.contains("hidden")) {
-            renderWordList();
-          }
-        } catch (err) {
-          console.error("GAS seed error:", err);
-          setSyncStatus("offline", "오프라인 캐시");
         }
+        var rawW = safeGetStorage(WRONG_KEY);
+        if (rawW) {
+          try { wrongSet = new Set(JSON.parse(rawW)); } catch (e) { wrongSet = new Set(); }
+        }
+        selectedVoiceName = safeGetStorage(VOICE_KEY) || "";
+        var rawAi = safeGetStorage(AI_TTS_KEY);
+        if (rawAi) {
+          try {
+            var p = JSON.parse(rawAi);
+            if (p && typeof p === "object") aiTtsConfig = { provider: p.provider || "none", apiKey: p.apiKey || "", voiceId: p.voiceId || "" };
+          } catch (e) {}
+        }
+        updateAllBadges();
       }
 
-      async function initCloud() {
-        if (!GAS_URL) {
-          setSyncStatus("offline", "오프라인 캐시");
-          return;
-        }
-        try {
-          setSyncStatus("syncing", "시트 양방향 동기화 중...");
-          var bustUrl = GAS_URL + (GAS_URL.indexOf("?") === -1 ? "?" : "&") + "_t=" + Date.now();
-          var res = await fetch(bustUrl, { method: "GET", cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          var data = await res.json();
+      function saveLocal() {
+        safeSetStorage(STORAGE_KEY, JSON.stringify(wordDB));
+        safeSetStorage(WRONG_KEY, JSON.stringify(Array.from(wrongSet)));
+        updateAllBadges();
+      }
 
-          if (!Array.isArray(data) || data.length === 0) {
-            await seedDefaultVocabToCloud();
+      function updateAllBadges() {
+        document.getElementById("header-total-badge").textContent = "총 " + wordDB.length + "개";
+        document.getElementById("tab-db").textContent = "📚 단어장 (" + wordDB.length + ")";
+        document.getElementById("db-total-count").textContent = wordDB.length;
+        document.getElementById("wrong-count-label").textContent = wrongSet.size;
+      }
+
+      function postToGas(payload) {
+        return fetch(GAS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).catch(function(err) {
+          console.error("GAS POST error:", err);
+        });
+      }
+
+      function saveWordToCloud(word) {
+        return postToGas({ action: "save", word: word });
+      }
+
+      function deleteWordFromCloud(id) {
+        return postToGas({ action: "delete", id: id });
+      }
+
+      // 구글 시트와 양방향 병합 동기화 (로컬 추가 단어 유실 방지)
+      async function syncWithSheet() {
+        setSyncBadge("🔄 동기화 중...", true);
+        try {
+          var res = await fetch(GAS_URL + "?_t=" + Date.now(), { method: "GET", cache: "no-store" });
+          var remoteWords = await res.json();
+          if (!Array.isArray(remoteWords)) throw new Error("Invalid format");
+
+          if (remoteWords.length === 0 && wordDB.length > 0) {
+            await postToGas({ action: "seed", words: wordDB });
+            setSyncBadge("☁️ 시트 동기화됨 (" + wordDB.length + "개)", false);
             return;
           }
 
-          var cloudMap = {};
-          var mergedList = [];
+          var map = new Map();
+          remoteWords.forEach(function(rw) {
+            if (rw && rw.id) map.set(String(rw.id), rw);
+          });
+
           var toUpload = [];
-
-          // 1) 시트(서버)에 있는 단어들을 먼저 맵에 담기
-          data.forEach(function(d) {
-            if (!d || !d.vn) return;
-            var item = {
-              id: String(d.id || makeDocId(d.vn)),
-              vn: String(d.vn).trim(),
-              ko: String(d.ko || "").trim(),
-              isCustom: !!d.isCustom,
-              isEdited: !!d.isEdited,
-              isNewSet: !!d.isNewSet,
-              origIndex: typeof d.origIndex === "number" ? d.origIndex : null,
-              createdAt: Number(d.createdAt || d.updatedAt || 0),
-              updatedAt: Number(d.updatedAt || 0)
-            };
-            cloudMap[item.vn.toLowerCase()] = item;
-          });
-
-          // 2) 로컬(현재 기기) 단어와 병합: 로컬에만 있는 단어는 지우지 않고 시트로 업로드!
-          wordDB.forEach(function(localItem) {
-            if (!localItem || !localItem.vn) return;
-            var key = localItem.vn.trim().toLowerCase();
-            var cloudItem = cloudMap[key];
-
-            if (!cloudItem) {
-              // 시트에 없는 로컬 신규 단어 -> 유지하고 시트로 업로드 대기
-              mergedList.push(localItem);
-              toUpload.push(localItem);
+          wordDB.forEach(function(lw) {
+            var id = String(lw.id);
+            if (!map.has(id)) {
+              map.set(id, lw);
+              toUpload.push(lw);
             } else {
-              // 양쪽에 다 있는 경우: 더 최신 updatedAt을 우선 유지
-              var localTime = Number(localItem.updatedAt || localItem.createdAt || 0);
-              var cloudTime = Number(cloudItem.updatedAt || cloudItem.createdAt || 0);
-              if (localTime > cloudTime && (localItem.isEdited || localItem.isCustom)) {
-                mergedList.push(localItem);
-                toUpload.push(localItem);
-              } else {
-                mergedList.push(cloudItem);
+              var rw = map.get(id);
+              if ((Number(lw.updatedAt) || 0) > (Number(rw.updatedAt) || 0)) {
+                map.set(id, lw);
+                toUpload.push(lw);
               }
-              delete cloudMap[key];
             }
           });
 
-          // 3) 시트에만 있는 단어(다른 기기에서 추가한 단어) 추가
-          Object.keys(cloudMap).forEach(function(k) {
-            mergedList.push(cloudMap[k]);
-          });
+          wordDB = Array.from(map.values());
+          saveLocal();
+          renderWordList();
 
-          mergedList.sort(function(a, b) {
-            var diff = (b.createdAt || b.updatedAt || 0) - (a.createdAt || a.updatedAt || 0);
-            if (diff !== 0) return diff;
-            return (b.origIndex || 0) - (a.origIndex || 0);
-          });
-
-          wordDB = mergedList;
-          cloudReady = true;
-          saveData();
-
-          // 4) 시트에 아직 안 올라간 로컬 단어가 있으면 순차 업로드
-          if (toUpload.length > 0) {
-            setSyncStatus("syncing", "새 단어 " + toUpload.length + "개 시트 업로드 중...");
-            for (var u = 0; u < toUpload.length; u++) {
-              await saveWordToCloud(toUpload[u]);
-            }
-            showToast("로컬에만 있던 단어 " + toUpload.length + "개를 시트에 업로드했습니다!");
+          for (var i = 0; i < toUpload.length; i++) {
+            await saveWordToCloud(toUpload[i]);
           }
 
-          setSyncStatus("synced", "☁️ 시트 동기화됨 (" + wordDB.length + "개)");
-          if (!document.getElementById("section-db").classList.contains("hidden")) {
-            renderWordList();
-          }
-          if (quiz.active) {
-            refreshCurrentQuestionDisplay();
-          }
-        } catch (err) {
-          console.error("GAS fetch error:", err);
-          setSyncStatus("offline", "오프라인 캐시");
-        }
-      }
-
-      async function saveWordToCloud(wordObj) {
-        if (!GAS_URL || !wordObj) return;
-        try {
-          var id = wordObj.id || makeDocId(wordObj.vn);
-          wordObj.id = id;
-          var now = Date.now();
-          if (!wordObj.createdAt) wordObj.createdAt = now;
-          setSyncStatus("syncing", "시트 저장 중...");
-          await postToGas({
-            action: "save",
-            word: {
-              id: id,
-              vn: wordObj.vn,
-              ko: wordObj.ko,
-              isCustom: !!wordObj.isCustom,
-              isEdited: !!wordObj.isEdited,
-              isNewSet: !!wordObj.isNewSet,
-              origIndex: typeof wordObj.origIndex === "number" ? wordObj.origIndex : null,
-              createdAt: wordObj.createdAt,
-              updatedAt: wordObj.updatedAt || now
-            }
-          });
-          cloudReady = true;
-          setSyncStatus("synced", "☁️ 시트 동기화됨 (" + wordDB.length + "개)");
-        } catch (err) {
-          console.error("GAS save error:", err);
-          setSyncStatus("offline", "오프라인 캐시");
-          showToast("시트 저장 실패 (오프라인 캐시에 보관됨)", true);
-        }
-      }
-
-      async function deleteWordFromCloud(wordObj) {
-        if (!GAS_URL || !wordObj) return;
-        try {
-          var id = wordObj.id || makeDocId(wordObj.vn);
-          setSyncStatus("syncing", "시트 삭제 중...");
-          await postToGas({ action: "delete", id: id });
-          cloudReady = true;
-          setSyncStatus("synced", "☁️ 시트 동기화됨 (" + wordDB.length + "개)");
-        } catch (err) {
-          console.error("GAS delete error:", err);
-          setSyncStatus("offline", "오프라인 캐시");
-          showToast("시트 삭제 중 오류가 발생했습니다.", true);
-        }
-      }
-
-      // =========================================================================
-      // 1. 기본 내장 424개 베트남어-한국어 단어 데이터베이스 (오타 27건 전체 교정 완료)
-      //    - 인덱스 0 ~ 322: 기존 323개 단어
-      //    - 인덱스 323 ~ 423: 새 단어장2 101개 단어 (isNewSet: true)
-      // =========================================================================
-      var NEWSET_START_INDEX = 323;
-      var DEFAULT_VOCAB = [
-        {"vn": "thể thao", "ko": "스포츠, 운동"},
-        {"vn": "lối vào", "ko": "입구"},
-        {"vn": "chơi", "ko": "놀다, (운동·악기 등을) 하다"},
-        {"vn": "đi bộ", "ko": "걷다, 산책하다"},
-        {"vn": "nó là một lối tắt", "ko": "그것은 지름길이에요"},
-        {"vn": "Bạn đang uống gì", "ko": "무엇을 마시고 있나요?"},
-        {"vn": "bạn có thích nghệ thuật không?", "ko": "예술을 좋아하나요?"},
-        {"vn": "nhưng", "ko": "하지만, 그러나"},
-        {"vn": "nhân tiện", "ko": "그나저나, 말이 나온 김에"},
-        {"vn": "thật sao?", "ko": "정말요?, 진짜예요?"},
-        {"vn": "tôi có nuôi mèo", "ko": "저는 고양이를 키워요"},
-        {"vn": "nó thật đáng yêu", "ko": "그거 정말 사랑스럽네요"},
-        {"vn": "là tôi", "ko": "저예요, 나야"},
-        {"vn": "đi thôi", "ko": "갑시다, 가자"},
-        {"vn": "chết tiệt", "ko": "젠장, 제길"},
-        {"vn": "tôi bị cám dỗ", "ko": "유혹에 빠졌어요, 끌리네요"},
-        {"vn": "ý tưởng hay", "ko": "좋은 생각이에요"},
-        {"vn": "vì", "ko": "왜냐하면, ~때문에"},
-        {"vn": "tại sao không?", "ko": "왜 안 되겠어요?, 그러죠!"},
-        {"vn": "bạn có thích nó không?", "ko": "그것을 좋아하나요?"},
-        {"vn": "tôi rất thích âm nhạc", "ko": "저는 음악을 매우 좋아해요"},
-        {"vn": "đừng lo lắng", "ko": "걱정하지 마세요"},
-        {"vn": "tôi khát", "ko": "목말라요"},
-        {"vn": "tôi không thích nghệ thuật", "ko": "저는 예술을 좋아하지 않아요"},
-        {"vn": "khi nào", "ko": "언제"},
-        {"vn": "nó chín quá", "ko": "그것은 너무 익었어요 (과숙했어요)"},
-        {"vn": "mọi thứ ổn chứ?", "ko": "모든 게 괜찮죠?, 별일 없죠?"},
-        {"vn": "đồ ăn có ổn không?", "ko": "음식은 괜찮나요?, 입에 맞나요?"},
-        {"vn": "các món ra hết rồi phải không?", "ko": "주문한 메뉴가 다 나왔나요?"},
-        {"vn": "tôi không có tiền", "ko": "저는 돈이 없어요"},
-        {"vn": "tiền tip", "ko": "팁 (봉사료)"},
-        {"vn": "bạn muốn thanh toán bằng gì?", "ko": "무엇으로 결제하시겠어요?"},
-        {"vn": "để lại tiền tip", "ko": "팁을 남기다"},
-        {"vn": "ngại ngùng", "ko": "수줍어하는, 부끄러워하는"},
-        {"vn": "tôi luôn có thể dựa vào cô ấy", "ko": "저는 언제나 그녀에게 의지할 수 있어요"},
-        {"vn": "con gái của tôi", "ko": "제 딸"},
-        {"vn": "con trai của tôi", "ko": "제 아들"},
-        {"vn": "bà của tôi", "ko": "제 할머니"},
-        {"vn": "dì của tôi", "ko": "제 이모 (숙모)"},
-        {"vn": "theo ý kiến của tôi", "ko": "제 의견으로는, 제 생각에는"},
-        {"vn": "bạn cứ từ từ", "ko": "천천히 하세요, 서두르지 마세요"},
-        {"vn": "ở quầy bar", "ko": "바(bar) 카운터에서"},
-        {"vn": "chúng ta có thể nói chuyện bình tĩnh", "ko": "우리 차분하게 대화할 수 있어요"},
-        {"vn": "anh ấy nói quá nhiều", "ko": "그는 말을 너무 많이 해요"},
-        {"vn": "thanh lịch", "ko": "우아한, 품격 있는"},
-        {"vn": "cô ấy có phong cách rất thanh lịch", "ko": "그녀는 매우 우아한 스타일을 가졌어요"},
-        {"vn": "tôi sẽ đi bằng taxi", "ko": "저는 택시를 타고 갈 거예요"},
-        {"vn": "bộ phim kinh dị", "ko": "공포 영화"},
-        {"vn": "thăm", "ko": "방문하다, 문병하다"},
-        {"vn": "bài hát", "ko": "노래"},
-        {"vn": "rạp chiếu phim", "ko": "영화관"},
-        {"vn": "câu chuyện", "ko": "이야기"},
-        {"vn": "bộ phim khoa học viễn tưởng", "ko": "SF 영화 (공상과학 영화)"},
-        {"vn": "bộ phim hành động", "ko": "액션 영화"},
-        {"vn": "buổi hòa nhạc", "ko": "콘서트, 음악회"},
-        {"vn": "nước dừa", "ko": "코코넛 워터 (코코넛 주스)"},
-        {"vn": "đến rạp hát", "ko": "극장에 가다"},
-        {"vn": "thật đáng tiếc", "ko": "정말 아쉽네요, 안타깝네요"},
-        {"vn": "nước lọc", "ko": "생수, 정수된 물"},
-        {"vn": "cái đĩa", "ko": "접시"},
-        {"vn": "tôi dị ứng với hạt", "ko": "저는 견과류 알레르기가 있어요"},
-        {"vn": "giống như vậy, cám ơn", "ko": "같은 걸로 주세요, 감사합니다"},
-        {"vn": "và với đồ uống?", "ko": "그리고 음료는요?"},
-        {"vn": "vào buổi tối", "ko": "저녁에"},
-        {"vn": "gọi món", "ko": "주문하다"},
-        {"vn": "thể lực", "ko": "체력"},
-        {"vn": "tôi cần suy nghĩ lại", "ko": "다시 생각해 볼 필요가 있어요"},
-        {"vn": "tôi mở lòng với mọi thứ", "ko": "저는 모든 것에 마음을 열고 있어요"},
-        {"vn": "tồi tàn", "ko": "허름한, 초라한"},
-        {"vn": "nó hợp với bạn", "ko": "그것은 당신에게 잘 어울려요"},
-        {"vn": "em yêu anh", "ko": "사랑해요 (여자가 남자에게)"},
-        {"vn": "bạn đúng là thiên tài", "ko": "당신은 정말 천재예요"},
-        {"vn": "ba của tôi", "ko": "제 아버지 (아빠)"},
-        {"vn": "tôi chơi thể thao", "ko": "저는 스포츠(운동)를 해요"},
-        {"vn": "tôi là vận động viên", "ko": "저는 운동선수예요"},
-        {"vn": "bạn có chơi thể thao không?", "ko": "당신은 운동을 하나요?"},
-        {"vn": "vận động viên", "ko": "운동선수"},
-        {"vn": "thi đấu", "ko": "시합하다, 경쟁하다"},
-        {"vn": "thêm một chút", "ko": "조금 더"},
-        {"vn": "mạnh mẽ", "ko": "강한, 튼튼한"},
-        {"vn": "tăng thể lực", "ko": "체력을 기르다 (높이다)"},
-        {"vn": "nhanh chóng", "ko": "빠르게, 신속하게"},
-        {"vn": "anh chàng đẹp trai", "ko": "잘생긴 남자"},
-        {"vn": "thực đơn của ngày", "ko": "오늘의 메뉴"},
-        {"vn": "một món tráng miệng", "ko": "디저트 하나"},
-        {"vn": "món chính", "ko": "메인 요리"},
-        {"vn": "rau củ", "ko": "채소, 야채"},
-        {"vn": "trông có vẻ tốt", "ko": "좋아 보이네요, 맛있어 보이네요"},
-        {"vn": "thịt lợn", "ko": "돼지고기"},
-        {"vn": "thịt bò nướng", "ko": "구운 소고기 (스테이크)"},
-        {"vn": "tôi thích bơi lội", "ko": "저는 수영을 좋아해요"},
-        {"vn": "tự hỏi", "ko": "스스로 묻다, 궁금해하다"},
-        {"vn": "thắng cuộc", "ko": "승리하다, 우승하다"},
-        {"vn": "tôi tập võ", "ko": "저는 무술을 수련해요"},
-        {"vn": "võ sĩ", "ko": "무술가, 격투기 선수"},
-        {"vn": "đấm bốc", "ko": "권투, 복싱"},
-        {"vn": "đấm", "ko": "주먹으로 치다, 펀치"},
-        {"vn": "tập gym", "ko": "헬스하다, 체육관에서 운동하다"},
-        {"vn": "đấu vật", "ko": "레슬링, 씨름"},
-        {"vn": "tôi tập gym hàng ngày", "ko": "저는 매일 헬스를 해요"},
-        {"vn": "phòng gym", "ko": "헬스장, 체육관"},
-        {"vn": "bạn trai của tôi", "ko": "제 남자친구"},
-        {"vn": "võ thuật", "ko": "무술, 무예"},
-        {"vn": "ôm tôi một cái", "ko": "한 번 안아줘요"},
-        {"vn": "hài hước", "ko": "유머러스한, 재미있는"},
-        {"vn": "nhận đơn", "ko": "주문을 받다"},
-        {"vn": "bình minh", "ko": "일출, 새벽"},
-        {"vn": "hoàng hôn", "ko": "일몰, 황혼"},
-        {"vn": "vợt", "ko": "라켓"},
-        {"vn": "khán giả", "ko": "관객, 관중"},
-        {"vn": "giày thể thao", "ko": "운동화"},
-        {"vn": "cổ động viên", "ko": "응원단, 서포터즈"},
-        {"vn": "nĩa", "ko": "포크"},
-        {"vn": "một chai rượu vang", "ko": "와인 한 병"},
-        {"vn": "kín rồi", "ko": "다 찼어요, 만석이에요"},
-        {"vn": "ý bạn là gì?", "ko": "무슨 뜻인가요?"},
-        {"vn": "dao", "ko": "칼, 나이프"},
-        {"vn": "thân thiện", "ko": "친근한, 다정한"},
-        {"vn": "chu đáo", "ko": "사려 깊은, 세심한"},
-        {"vn": "cuộc sống mà!", "ko": "인생이 그런 거죠!"},
-        {"vn": "cô nghĩ là", "ko": "그녀는 ~라고 생각해요"},
-        {"vn": "tôi phải đi đến bưu điện", "ko": "저는 우체국에 가야 해요"},
-        {"vn": "đó là cái gì?", "ko": "저것은 무엇인가요?"},
-        {"vn": "tốt hơn", "ko": "더 좋은"},
-        {"vn": "tốt nhất", "ko": "가장 좋은, 최고의"},
-        {"vn": "diễn viên", "ko": "배우"},
-        {"vn": "tôi thi đấu mỗi tuần", "ko": "저는 매주 시합에 나가요"},
-        {"vn": "trận đấu bắt đầu", "ko": "경기가 시작돼요"},
-        {"vn": "hôn tôi một cái", "ko": "한 번 뽀뽀해 줘요"},
-        {"vn": "bạn không nên làm vậy", "ko": "그렇게 하지 않는 게 좋아요"},
-        {"vn": "nhà thờ", "ko": "교회, 성당"},
-        {"vn": "cô ấy chạy rất nhanh", "ko": "그녀는 매우 빨리 달려요"},
-        {"vn": "không tệ", "ko": "나쁘지 않아요, 꽤 괜찮아요"},
-        {"vn": "quả bóng", "ko": "공"},
-        {"vn": "cho tôi tính tiền", "ko": "계산서 좀 주세요"},
-        {"vn": "trọng tài", "ko": "심판"},
-        {"vn": "đối thủ", "ko": "상대방, 라이벌"},
-        {"vn": "ghi bàn", "ko": "득점하다, 골을 넣다"},
-        {"vn": "tôi thích cổ vũ", "ko": "저는 응원하는 것을 좋아해요"},
-        {"vn": "diễn viên hài", "ko": "코미디언, 희극 배우"},
-        {"vn": "chậm lại", "ko": "속도를 늦추다, 천천히 하다"},
-        {"vn": "bạn có thể giúp tôi không?", "ko": "저를 도와주실 수 있나요?"},
-        {"vn": "giúp một tay", "ko": "손을 보태다, 돕다"},
-        {"vn": "nói chậm lại", "ko": "천천히 말하다"},
-        {"vn": "tôi cần sự giúp đỡ", "ko": "저는 도움이 필요해요"},
-        {"vn": "hoàn hảo", "ko": "완벽한"},
-        {"vn": "nhanh lên", "ko": "서둘러요, 빨리요"},
-        {"vn": "để tôi yên", "ko": "나 좀 내버려 둬요"},
-        {"vn": "ai thèm quan tâm", "ko": "누가 신경이나 쓰겠어, 상관없어"},
-        {"vn": "dừng lại", "ko": "멈추세요, 그만하세요"},
-        {"vn": "tôi không có thời gian", "ko": "저는 시간이 없어요"},
-        {"vn": "mẹ kiếp", "ko": "젠장, 빌어먹을 (비속어)"},
-        {"vn": "bạn sống ở khu phố nào?", "ko": "당신은 어느 동네에 사나요?"},
-        {"vn": "đất nước", "ko": "나라, 국가"},
-        {"vn": "một du khách", "ko": "관광객 한 명"},
-        {"vn": "một khu phố", "ko": "한 동네, 구역"},
-        {"vn": "vùng", "ko": "지역, 지방"},
-        {"vn": "có rất nhiều khách du lịch", "ko": "관광객이 매우 많아요"},
-        {"vn": "bạn phải đi dưới cầu", "ko": "다리 아래로 가야 해요"},
-        {"vn": "nó ở cạnh tiệm thuốc", "ko": "그것은 약국 옆에 있어요"},
-        {"vn": "hỏi ai đó", "ko": "누군가에게 물어보다"},
-        {"vn": "nó ở trước mặt các bạn", "ko": "그것은 여러분 앞에 있어요"},
-        {"vn": "một chợ trời", "ko": "벼룩시장"},
-        {"vn": "một tuổi thơ", "ko": "어린 시절"},
-        {"vn": "cháu trai", "ko": "조카 (남자), 손자"},
-        {"vn": "cháu gái", "ko": "조카 (여자), 손녀"},
-        {"vn": "bạn gái", "ko": "여자친구"},
-        {"vn": "cha dượng", "ko": "의붓아버지, 새아버지"},
-        {"vn": "mẹ kế", "ko": "의붓어머니, 새어머니"},
-        {"vn": "chúng tôi rất hòa thuận", "ko": "우리는 매우 사이좋게 지내요 (화목해요)"},
-        {"vn": "anh ấy trẻ", "ko": "그는 젊어요 (어려요)"},
-        {"vn": "không cần phải tức giận", "ko": "화낼 필요 없어요"},
-        {"vn": "một đồ uống", "ko": "음료 한 잔"},
-        {"vn": "bạn có phải đến từ vùng này không?", "ko": "당신은 이 지역 출신인가요?"},
-        {"vn": "săn hàng rẻ", "ko": "싸게 득템하다, 알뜰 쇼핑하다"},
-        {"vn": "tôi thích săn hàng rẻ ở chợ trời", "ko": "저는 벼룩시장에서 싸게 물건 고르는 것을 좋아해요"},
-        {"vn": "cái thìa", "ko": "숟가락"},
-        {"vn": "đũa", "ko": "젓가락"},
-        {"vn": "em họ của tôi", "ko": "제 사촌 동생"},
-        {"vn": "chị họ của tôi", "ko": "제 사촌 누나 (언니)"},
-        {"vn": "em gái của tôi", "ko": "제 여동생"},
-        {"vn": "anh họ của tôi", "ko": "제 사촌 형 (오빠)"},
-        {"vn": "bây giờ", "ko": "지금"},
-        {"vn": "nuôi", "ko": "기르다, 키우다, 부양하다"},
-        {"vn": "thú cưng", "ko": "반려동물, 애완동물"},
-        {"vn": "tôi nói được một chút tiếng Việt", "ko": "저는 베트남어를 조금 할 줄 알아요"},
-        {"vn": "con của tôi", "ko": "제 아이 (자녀)"},
-        {"vn": "chủ nhật", "ko": "일요일"},
-        {"vn": "một tuần", "ko": "일주일"},
-        {"vn": "thứ ba", "ko": "화요일"},
-        {"vn": "khởi động", "ko": "준비운동하다, 워밍업하다"},
-        {"vn": "đội của tôi đang thắng", "ko": "우리 팀이 이기고 있어요"},
-        {"vn": "giãn cơ", "ko": "스트레칭하다, 근육을 풀다"},
-        {"vn": "đẹp trai", "ko": "잘생긴"},
-        {"vn": "chúng tôi đã thắng", "ko": "우리가 이겼어요"},
-        {"vn": "ốc", "ko": "달팽이, 우렁이, 고둥"},
-        {"vn": "suy nghĩ lại", "ko": "다시 생각하다, 재고하다"},
-        {"vn": "thịt cừu", "ko": "양고기"},
-        {"vn": "hàu", "ko": "굴"},
-        {"vn": "trứng", "ko": "달걀, 계란"},
-        {"vn": "tôi đãi bạn", "ko": "제가 한턱낼게요 (제가 대접할게요)"},
-        {"vn": "phô mai", "ko": "치즈"},
-        {"vn": "tại bưu điện", "ko": "우체국에서"},
-        {"vn": "đến viện bảo tàng", "ko": "박물관에 가다"},
-        {"vn": "con đường", "ko": "길, 도로"},
-        {"vn": "thị trấn", "ko": "읍, 작은 도시, 시내"},
-        {"vn": "chúc bạn ngon miệng", "ko": "맛있게 드세요"},
-        {"vn": "đó là khu phố thời thơ ấu của tôi", "ko": "저곳은 제 어린 시절 동네예요"},
-        {"vn": "cạn ly", "ko": "건배!"},
-        {"vn": "khoai tây chiên", "ko": "감자튀김"},
-        {"vn": "anh yêu em", "ko": "사랑해 (남자가 여자에게)"},
-        {"vn": "cái bình", "ko": "병, 꽃병, 항아리"},
-        {"vn": "dẻo dai", "ko": "유연한, 끈기 있는"},
-        {"vn": "cầu thủ bóng đá", "ko": "축구 선수"},
-        {"vn": "cầu thủ", "ko": "운동선수, 플레이어"},
-        {"vn": "tôi phải đi đây", "ko": "저는 이제 가야 해요"},
-        {"vn": "người yêu cũ", "ko": "전 애인 (전 남친/여친)"},
-        {"vn": "yên tĩnh", "ko": "조용한, 평온한"},
-        {"vn": "anh ấy rất thân thiện", "ko": "그는 매우 친근해요"},
-        {"vn": "bàn thắng", "ko": "골, 득점"},
-        {"vn": "thủ môn", "ko": "골키퍼"},
-        {"vn": "tấn công", "ko": "공격하다"},
-        {"vn": "thẻ đỏ", "ko": "레드카드"},
-        {"vn": "phòng thủ", "ko": "방어하다, 수비하다"},
-        {"vn": "chạy bộ", "ko": "조깅하다, 달리기하다"},
-        {"vn": "tôi chạy bộ mỗi sáng", "ko": "저는 매일 아침 조깅을 해요"},
-        {"vn": "nó có nghĩa gì?", "ko": "그것은 무슨 의미인가요?"},
-        {"vn": "giúp với!", "ko": "도와주세요!"},
-        {"vn": "vui vẻ", "ko": "즐거운, 기쁜"},
-        {"vn": "yêu thích", "ko": "좋아하다, 애호하다"},
-        {"vn": "già", "ko": "늙은, 오래된"},
-        {"vn": "mệt mỏi", "ko": "피곤한"},
-        {"vn": "buồn", "ko": "슬픈"},
-        {"vn": "chúng tôi gặp nhau vào mỗi chủ nhật", "ko": "우리는 매주 일요일에 만나요"},
-        {"vn": "cô ấy thật kỳ lạ", "ko": "그녀는 정말 이상해요"},
-        {"vn": "ngu ngốc", "ko": "어리석은, 바보 같은"},
-        {"vn": "tức giận", "ko": "화난"},
-        {"vn": "đồ phá đám", "ko": "분위기 깨는 사람, 방해꾼"},
-        {"vn": "dễ tính", "ko": "성격이 무난한, 까다롭지 않은"},
-        {"vn": "vui tính", "ko": "유쾌한, 재미있는"},
-        {"vn": "không dễ tính", "ko": "까다로운, 성격이 만만치 않은"},
-        {"vn": "xấu tính", "ko": "성격이 못된, 심술궂은"},
-        {"vn": "thứ bảy", "ko": "토요일"},
-        {"vn": "ích kỷ", "ko": "이기적인"},
-        {"vn": "dễ thương", "ko": "귀여운"},
-        {"vn": "rác rưởi", "ko": "쓰레기"},
-        {"vn": "thông minh", "ko": "똑똑한, 영리한"},
-        {"vn": "nhà của bạn là nhà nào", "ko": "당신의 집은 어느 집인가요?"},
-        {"vn": "bạn có muốn đi mua sắm với tôi không?", "ko": "저랑 같이 쇼핑하러 가실래요?"},
-        {"vn": "đừng đi trên đường", "ko": "도로 위로 걷지 마세요"},
-        {"vn": "ở vùng quê", "ko": "시골에"},
-        {"vn": "ở vùng biển", "ko": "바닷가에, 해변 지역에"},
-        {"vn": "bạn thích đi biển hay đi núi?", "ko": "바다에 가는 걸 좋아해요, 산에 가는 걸 좋아해요?"},
-        {"vn": "ở trên núi", "ko": "산 위에"},
-        {"vn": "có thể", "ko": "아마도, ~일 수 있다"},
-        {"vn": "tôi biết là nó xa", "ko": "그곳이 멀다는 걸 알아요"},
-        {"vn": "bạn có biết đường đi đến phố đi bộ không?", "ko": "보행자 거리(여행자 거리)로 가는 길을 아시나요?"},
-        {"vn": "tôi không phải người ở đây", "ko": "저는 여기 사람이 아니에요"},
-        {"vn": "trạm", "ko": "정류장, 역"},
-        {"vn": "còn cách đây bao nhiêu trạm nữa?", "ko": "여기서 몇 정거장이나 더 가야 하나요?"},
-        {"vn": "đi thẳng", "ko": "직진하다"},
-        {"vn": "sinh đôi", "ko": "쌍둥이"},
-        {"vn": "bao nhiêu tiền vậy?", "ko": "얼마예요?"},
-        {"vn": "ông bà của tôi", "ko": "제 조부모님 (할아버지 할머니)"},
-        {"vn": "bạn đã đặt chỗ chưa?", "ko": "예약하셨나요?"},
-        {"vn": "thua cuộc", "ko": "패배하다, 지다"},
-        {"vn": "chúng tôi đã thua", "ko": "우리가 졌어요"},
-        {"vn": "đội tuyển", "ko": "대표팀, 선발팀"},
-        {"vn": "đội của tôi", "ko": "우리 팀, 제 팀"},
-        {"vn": "tình cảm", "ko": "감정, 애정, 정"},
-        {"vn": "tuy nhiên", "ko": "그러나, 그렇지만"},
-        {"vn": "đóng cửa", "ko": "문을 닫다"},
-        {"vn": "thú vị", "ko": "흥미로운, 재미있는"},
-        {"vn": "tử tế", "ko": "친절한, 착한"},
-        {"vn": "dũng cảm", "ko": "용감한"},
-        {"vn": "anh ấy rất nhạy cảm", "ko": "그는 매우 예민해요 (감수성이 풍부해요)"},
-        {"vn": "bạn là một người phiền phức", "ko": "당신은 귀찮은 사람이에요"},
-        {"vn": "cô ấy rất vui tính", "ko": "그녀는 매우 유쾌해요 (재미있어요)"},
-        {"vn": "cô ấy là một người rộng lượng", "ko": "그녀는 너그러운 사람이에요"},
-        {"vn": "như vậy là không thông minh", "ko": "그렇게 하는 건 현명하지 못해요"},
-        {"vn": "mỗi người một ý", "ko": "사람마다 생각이 다르다, 각자 의견이 있다"},
-        {"vn": "trên hết", "ko": "무엇보다도"},
-        {"vn": "nó không phiền tôi", "ko": "그것은 저를 방해하지 않아요 (상관없어요)"},
-        {"vn": "mặt khác", "ko": "반면에, 다른 한편으로는"},
-        {"vn": "bởi vì cái gì?", "ko": "무엇 때문에?, 왜?"},
-        {"vn": "đôi khi", "ko": "때때로, 가끔"},
-        {"vn": "có phải tại tôi không?", "ko": "제 탓인가요?, 저 때문인가요?"},
-        {"vn": "nó không hợp lý", "ko": "그것은 합리적이지 않아요 (말이 안 돼요)"},
-        {"vn": "đó là nhờ có bạn", "ko": "그것은 당신 덕분이에요"},
-        {"vn": "nói xạo / nói dối", "ko": "거짓말하다"},
-        {"vn": "sợ hãi", "ko": "두려워하다, 무서워하다"},
-        {"vn": "thay vì", "ko": "~하는 대신에"},
-        {"vn": "bình tĩnh", "ko": "침착한, 차분한"},
-        {"vn": "lập luận của bạn không có cơ sở", "ko": "당신의 주장은 근거가 없어요"},
-        {"vn": "tôi sợ là có", "ko": "유감스럽게도 그런 것 같아요 (아마 그럴 거예요)"},
-        {"vn": "tôi tôn trọng ý kiến của họ", "ko": "저는 그들의 의견을 존중해요"},
-        {"vn": "đi dạo", "ko": "산책하다"},
-        {"vn": "chúng ta đi dạo nhé?", "ko": "우리 산책할까요?"},
-        {"vn": "tất nhiên", "ko": "당연하죠, 물론이죠"},
-        {"vn": "cuốn tiểu thuyết", "ko": "소설책"},
-        {"vn": "viện bảo tàng", "ko": "박물관"},
-        {"vn": "bạn đã dẫn chó đi dạo chưa?", "ko": "강아지 산책시켰나요?"},
-        {"vn": "nặng nề", "ko": "무거운, 심각한"},
-        {"vn": "nhàm chán", "ko": "지루한"},
-        {"vn": "không thể tin được!", "ko": "믿을 수가 없네요!"},
-        {"vn": "tôi thấy điều đó nhảm nhí", "ko": "저는 그게 유치하다고 생각해요"},
-        {"vn": "thay đổi ý định", "ko": "마음을 바꾸다"},
-        {"vn": "đèn đỏ", "ko": "빨간불"},
-        {"vn": "rẽ phải", "ko": "우회전하다"},
-        {"vn": "rẽ trái", "ko": "좌회전하다"},
-        {"vn": "ngày lễ", "ko": "공휴일, 명절"},
-        {"vn": "theo tôi", "ko": "제 생각에는, 저를 따라오세요"},
-        {"vn": "tởm", "ko": "역겨운, 구역질 나는"},
-        {"vn": "rảnh", "ko": "한가한, 시간이 있는"},
-        {"vn": "mái tóc", "ko": "머리카락"},
-        {"vn": "tóc nâu", "ko": "갈색 머리"},
-        {"vn": "tóc đen", "ko": "검은 머리"},
-        {"vn": "tóc vàng", "ko": "금발 머리"},
-        {"vn": "chàng trai trẻ", "ko": "젊은 남자, 청년"},
-        {"vn": "bạn nói đúng rồi", "ko": "당신 말이 맞아요"},
-        {"vn": "mình chia với nhau nhé?", "ko": "우리 같이 나눌까요? (더치페이할까요?)"},
-        {"vn": "nó chưa chín", "ko": "그것은 아직 안 익었어요"},
-        {"vn": "phút bù giờ", "ko": "추가 시간 (스포츠 경기의 인저리 타임)"},
-        {"vn": "gấu trúc", "ko": "판다"},
-        {"vn": "vẹt", "ko": "앵무새"},
-        {"vn": "lạc đà", "ko": "낙타"},
-        {"vn": "chân", "ko": "다리, 발"},
-        {"vn": "cá mập", "ko": "상어"},
-        {"vn": "cú", "ko": "부엉이, 올빼미"},
-        {"vn": "cừu", "ko": "양"},
-        {"vn": "ếch", "ko": "개구리"},
-        {"vn": "đuôi", "ko": "꼬리"},
-        {"vn": "sừng", "ko": "뿔"},
-        {"vn": "nhện", "ko": "거미"},
-        {"vn": "sói", "ko": "늑대"},
-        {"vn": "cá heo", "ko": "돌고래"},
-        {"vn": "tê giác", "ko": "코뿔소"},
-        {"vn": "muỗi", "ko": "모기"},
-        {"vn": "cáo", "ko": "여우"},
-        {"vn": "cò", "ko": "황새, 백로"},
-        {"vn": "xảy ra", "ko": "발생하다, 일어나다"},
-        {"vn": "đại diện", "ko": "대표하다"},
-        {"vn": "lan truyền", "ko": "퍼지다, 확산되다"},
-        {"vn": "chạm", "ko": "만지다, 닿다"},
-        {"vn": "chứng minh", "ko": "증명하다, 입증하다"},
-        {"vn": "bắt nguồn", "ko": "유래하다, 비롯되다"},
-        {"vn": "gia nhập", "ko": "가입하다, 합류하다"},
-        {"vn": "chuẩn bị", "ko": "준비하다"},
-        {"vn": "Thời tiết trở nên lạnh hơn", "ko": "날씨가 더 추워지다"},
-        {"vn": "kiểm soát", "ko": "통제하다, 관리하다"},
-        {"vn": "tỏa sáng", "ko": "빛나다"},
-        {"vn": "thức khuya", "ko": "밤을 새우다, 늦게 자다"},
-        {"vn": "nổ", "ko": "폭발하다, 터지다"},
-        {"vn": "đầu tư", "ko": "투자하다"},
-        {"vn": "liệt kê danh sách", "ko": "목록을 나열하다"},
-        {"vn": "dậy mà đi", "ko": "일어나서 가다"},
-        {"vn": "dạy", "ko": "가르치다"},
-        {"vn": "hết hạn", "ko": "만료되다, 기한이 다 되다"},
-        {"vn": "mơ", "ko": "꿈꾸다"},
-        {"vn": "ước", "ko": "바라다, 소원하다"},
-        {"vn": "chứa", "ko": "포함하다, 담다"},
-        {"vn": "khắc phục", "ko": "극복하다"},
-        {"vn": "khắc phục khó khăn", "ko": "어려움을 극복하다"},
-        {"vn": "kéo dài", "ko": "길어지다, 지속되다"},
-        {"vn": "Cơn mưa này sẽ kéo dài đến chiều", "ko": "이 비는 오후까지 계속될 것이다"},
-        {"vn": "đăng ký", "ko": "등록하다, 신청하다"},
-        {"vn": "chọn", "ko": "선택하다, 고르다"},
-        {"vn": "cứu", "ko": "구하다, 구조하다"},
-        {"vn": "xây", "ko": "짓다, 건설하다"},
-        {"vn": "thu hút", "ko": "끌어들이다, 매료시키다"},
-        {"vn": "sửa", "ko": "고치다, 수정하다"},
-        {"vn": "hành động", "ko": "행동, 행위"},
-        {"vn": "trò chơi", "ko": "놀이, 게임"},
-        {"vn": "tình hình", "ko": "상황, 정세"},
-        {"vn": "hiện tượng", "ko": "현상"},
-        {"vn": "hiện tượng tự nhiên", "ko": "자연 현상"},
-        {"vn": "cơ hội", "ko": "기회"},
-        {"vn": "Cơ hội không đến hai lần", "ko": "기회는 두 번 오지 않는다"},
-        {"vn": "bằng chứng", "ko": "증거"},
-        {"vn": "di chúc", "ko": "유언, 유언장"},
-        {"vn": "giải thưởng", "ko": "상, 상금"},
-        {"vn": "niềm hy vọng", "ko": "희망"},
-        {"vn": "sự bảo vệ", "ko": "보호"},
-        {"vn": "sự lựa chọn", "ko": "선택"},
-        {"vn": "lượt", "ko": "차례, 순번, 횟수"},
-        {"vn": "điều ước", "ko": "소원, 바람"},
-        {"vn": "vai trò", "ko": "역할"},
-        {"vn": "giá trị", "ko": "가치"},
-        {"vn": "vấn đề", "ko": "문제"},
-        {"vn": "tâm trí", "ko": "마음, 정신"},
-        {"vn": "ảnh hưởng", "ko": "영향"},
-        {"vn": "thỏa thuận", "ko": "합의, 협정"},
-        {"vn": "giải pháp", "ko": "해결책"},
-        {"vn": "kết quả", "ko": "결과"},
-        {"vn": "lựa chọn", "ko": "선택, 선택하다"},
-        {"vn": "trường hợp", "ko": "경우, 사례"},
-        {"vn": "Trường hợp khẩn cấp", "ko": "긴급 상황, 비상사태"},
-        {"vn": "cấp độ", "ko": "수준, 등급, 단계"},
-        {"vn": "nội dung", "ko": "내용"},
-        {"vn": "Nội dung chính", "ko": "주요 내용"},
-        {"vn": "loại", "ko": "종류, 유형"},
-        {"vn": "Thể loại", "ko": "장르, 유형"},
-        {"vn": "phiên bản", "ko": "버전, 판"},
-        {"vn": "hồ sơ", "ko": "서류, 프로필, 이력서"},
-        {"vn": "tài khoản", "ko": "계정, 계좌"},
-        {"vn": "danh sách", "ko": "목록, 명단"},
-        {"vn": "nhóm", "ko": "그룹, 모임, 조"},
-        {"vn": "dịch vụ", "ko": "서비스"},
-        {"vn": "hệ thống", "ko": "시스템, 체계"},
-        {"vn": "thành viên", "ko": "회원, 구성원"},
-        {"vn": "thiết kế", "ko": "디자인, 설계"},
-        {"vn": "ly hôn", "ko": "이혼"},
-        {"vn": "tình yêu", "ko": "사랑"},
-        {"vn": "đám cưới", "ko": "결혼식"},
-        {"vn": "cưới", "ko": "결혼하다"},
-        {"vn": "cá nhân", "ko": "개인"},
-        {"vn": "kẻ ác", "ko": "악당, 나쁜 사람"},
-        {"vn": "khách hàng", "ko": "고객, 손님"},
-        {"vn": "đồng nghiệp", "ko": "동료"},
-        {"vn": "anh hùng", "ko": "영웅"},
-        {"vn": "tình bạn", "ko": "우정"},
-        {"vn": "loài người", "ko": "인류"},
-        {"vn": "ủy ban", "ko": "위원회"},
-        {"vn": "tính nhân đạo", "ko": "인도주의, 인간성"}
-      ];
-
-      // 기존 브라우저 저장소에 남아 있는 오타 항목을 자동으로 바른 표기로 업그레이드하는 매핑 테이블
-      var AUTO_FIX_MAP = {
-        "nó thật đang yêu": { vn: "nó thật đáng yêu" },
-        "ở quầy bả": { vn: "ở quầy bar" },
-        "tối sẽ đi bằng taxi": { vn: "tôi sẽ đi bằng taxi" },
-        "bộ phin kinh dị": { vn: "bộ phim kinh dị" },
-        "cau chuyện": { vn: "câu chuyện" },
-        "thật đang tiếc": { vn: "thật đáng tiếc" },
-        "bình mịnh": { vn: "bình minh" },
-        "cổ dộng viên": { vn: "cổ động viên" },
-        "co nghĩ là": { vn: "cô nghĩ là" },
-        "tôi thi đúa mỗi tuần": { vn: "tôi thi đấu mỗi tuần" },
-        "trận đấu bắt đàu": { vn: "trận đấu bắt đầu" },
-        "ghu bàn": { vn: "ghi bàn" },
-        "diễn viên hai": { vn: "diễn viên hài" },
-        "tôi cần sự giups đỡ": { vn: "tôi cần sự giúp đỡ" },
-        "mọt du khách": { vn: "một du khách" },
-        "me kế": { vn: "mẹ kế" },
-        "tôi nói được một chút tiềng việt": { vn: "tôi nói được một chút tiếng Việt" },
-        "đến viẹn bảo tàng": { vn: "đến viện bảo tàng" },
-        "chúng tôi gập nhau vào mỗi chủ nhật": { vn: "chúng tôi gặp nhau vào mỗi chủ nhật" },
-        "đi thắng": { vn: "đi thẳng" },
-        "mỗi người mọt ý": { vn: "mỗi người một ý" },
-        "mặc khác": { vn: "mặt khác" },
-        "tôi thấy điều đó nahr nhí": { vn: "tôi thấy điều đó nhảm nhí" },
-        "nhẹn": { vn: "nhện", ko: "거미" },
-        "đai diện": { vn: "đại diện", ko: "대표하다" },
-        "tính yêu": { vn: "tình yêu", ko: "사랑" },
-        "loại người": { vn: "loài người", ko: "인류" }
-      };
-
-      // =========================================================================
-      // 2. 앱 전역 상태 및 로컬 스토리지 안전한 접근 함수
-      // =========================================================================
-      var STORAGE_KEY = "vn_vocab_db_v3";
-      var WRONG_KEY = "vn_vocab_wrong_v2";
-      var LEGACY_KEYS = ["vn_vocab_db_v2", "vn_vocab_db_v4", "vn_vocab_db_v1"];
-      var VOICE_KEY = "vn_selected_voice_v2";
-
-      var wordDB = [];
-      var wrongSet = {}; // { lowercase_vn: true }
-      var selectedPool = "ALL"; // ALL | NEWSET | CUSTOM | WRONG
-      var selectedDir = "VN_TO_KO"; // VN_TO_KO | KO_TO_VN | MIXED
-      var selectedCount = 30; // 30 | 50 | 100 | "ALL"
-      var dbFilterMode = "ALL"; // ALL | NEWSET | CUSTOM | WRONG
-      var dbSortMode = "LATEST"; // LATEST | INDEX
-      var selectedVoiceName = "";
-      var fallbackAudio = null;
-      var editingTarget = { wordRef: null, fromQuiz: false };
-      var quiz = {
-        active: false,
-        questions: [],
-        index: 0,
-        score: 0,
-        streak: 0,
-        answered: false,
-        sessionWrongs: [],
-        timerId: null
-      };
-
-      function safeGetStorage(key) {
-        try {
-          return window.localStorage.getItem(key);
+          setSyncBadge("☁️ 시트 동기화됨 (" + wordDB.length + "개)", false);
         } catch (e) {
-          return null;
+          console.error("Sync error:", e);
+          setSyncBadge("⚠️ 오프라인 캐시 (" + wordDB.length + "개)", false);
         }
       }
 
-      function playOnlineFallback(cleanText, onComplete) {
+      // 음성 목록 및 재생
+      function getVietnameseVoices() {
+        if (!("speechSynthesis" in window)) return [];
+        return window.speechSynthesis.getVoices().filter(function(v) {
+          return v.lang && v.lang.toLowerCase().indexOf("vi") !== -1;
+        });
+      }
+
+      function populateVoiceSelect() {
+        var sel = document.getElementById("voice-select");
+        var voices = getVietnameseVoices();
+        sel.innerHTML = '<option value="">자동 (남부 Linh / 온라인 음성)</option>';
+        voices.forEach(function(v) {
+          var opt = document.createElement("option");
+          opt.value = v.name;
+          opt.textContent = v.name + " (" + v.lang + ")";
+          if (v.name === selectedVoiceName) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+
+      function playOnlineFallback(cleanText, finish) {
         try {
-          if (fallbackAudio) {
-            fallbackAudio.pause();
-            fallbackAudio = null;
-          }
-          var url = "https://translate.google.com/translate_tts?ie=UTF-8&q=" +
-            encodeURIComponent(cleanText) + "&tl=vi&client=tw-ob";
+          if (fallbackAudio) { fallbackAudio.pause(); fallbackAudio = null; }
+          var url = "https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=" + encodeURIComponent(cleanText);
           fallbackAudio = new Audio(url);
-          var done = false;
-          var finish = function() {
-            if (done) return;
-            done = true;
-            if (typeof onComplete === "function") onComplete();
-          };
           fallbackAudio.onended = finish;
           fallbackAudio.onerror = finish;
           fallbackAudio.play().catch(finish);
         } catch (e) {
-          if (typeof onComplete === "function") onComplete();
+          finish();
+        }
+      }
+
+      async function playAiTts(cleanText, finish) {
+        var cacheKey = aiTtsConfig.provider + ":" + (aiTtsConfig.voiceId || "default") + ":" + cleanText;
+        var playUrl = function(url) {
+          try {
+            if (fallbackAudio) { fallbackAudio.pause(); fallbackAudio = null; }
+            fallbackAudio = new Audio(url);
+            fallbackAudio.onended = finish;
+            fallbackAudio.onerror = function() { playOnlineFallback(cleanText, finish); };
+            fallbackAudio.play().catch(function() { playOnlineFallback(cleanText, finish); });
+          } catch (e) {
+            playOnlineFallback(cleanText, finish);
+          }
+        };
+        if (aiAudioCache[cacheKey]) { playUrl(aiAudioCache[cacheKey]); return; }
+        try {
+          var res;
+          if (aiTtsConfig.provider === "openai") {
+            res = await fetch("https://api.openai.com/v1/audio/speech", {
+              method: "POST",
+              headers: { "Authorization": "Bearer " + aiTtsConfig.apiKey, "Content-Type": "application/json" },
+              body: JSON.stringify({ model: "tts-1", voice: aiTtsConfig.voiceId || "nova", input: cleanText, speed: 0.92 })
+            });
+          } else if (aiTtsConfig.provider === "elevenlabs") {
+            var vId = aiTtsConfig.voiceId || "EXAVITQu4vr4xnSDxMaL";
+            res = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(vId), {
+              method: "POST",
+              headers: { "xi-api-key": aiTtsConfig.apiKey, "Content-Type": "application/json" },
+              body: JSON.stringify({ text: cleanText, model_id: "eleven_multilingual_v2" })
+            });
+          } else {
+            playOnlineFallback(cleanText, finish);
+            return;
+          }
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          var blobUrl = URL.createObjectURL(await res.blob());
+          aiAudioCache[cacheKey] = blobUrl;
+          playUrl(blobUrl);
+        } catch (err) {
+          showToast("AI 음성 호출 실패 — 기본 음성으로 재생합니다.", true);
+          playOnlineFallback(cleanText, finish);
         }
       }
 
       function speakText(text, onComplete) {
         var called = false;
-        var safeComplete = function() {
+        var finish = function() {
           if (called) return;
           called = true;
           if (typeof onComplete === "function") onComplete();
         };
+        var clean = String(text || "").replace(/\([^)]*\)/g, "").trim();
+        if (!clean) { finish(); return; }
 
-        if (!text) {
-          safeComplete();
-          return;
-        }
-        var clean = String(text).replace(/\([^)]*\)/g, "").trim();
-        if (!clean) {
-          safeComplete();
+        if (aiTtsConfig.provider !== "none" && aiTtsConfig.apiKey) {
+          playAiTts(clean, finish);
           return;
         }
 
         var viVoices = getVietnameseVoices();
-        if (selectedVoiceName === "__ONLINE__" || !("speechSynthesis" in window) || viVoices.length === 0) {
-          playOnlineFallback(clean, safeComplete);
-          return;
+        var chosen = viVoices.find(function(v) { return v.name === selectedVoiceName; }) ||
+                     viVoices.find(function(v) { return /linh/i.test(v.name); }) ||
+                     viVoices.find(function(v) { return /hoaimy|namminh/i.test(v.name); }) ||
+                     viVoices[0];
+
+        if (chosen && "speechSynthesis" in window) {
+          try {
+            window.speechSynthesis.cancel();
+            var utt = new SpeechSynthesisUtterance(clean);
+            utt.voice = chosen;
+            utt.lang = chosen.lang || "vi-VN";
+            utt.rate = 0.92;
+            utt.onend = finish;
+            utt.onerror = function() { playOnlineFallback(clean, finish); };
+            window.speechSynthesis.speak(utt);
+            return;
+          } catch (e) {}
         }
-
-        try {
-          window.speechSynthesis.cancel();
-          var utter = new SpeechSynthesisUtterance(clean);
-          utter.lang = "vi-VN";
-          utter.rate = 0.92;
-
-          var chosen = null;
-          if (selectedVoiceName) {
-            for (var i = 0; i < viVoices.length; i++) {
-              if (viVoices[i].name === selectedVoiceName) {
-                chosen = viVoices[i];
-                break;
-              }
-            }
-          }
-          if (!chosen && viVoices.length > 0) {
-            chosen = viVoices[0];
-          }
-          if (chosen) {
-            utter.voice = chosen;
-          }
-
-          utter.onend = safeComplete;
-          utter.onerror = function() {
-            playOnlineFallback(clean, safeComplete);
-          };
-
-          window.speechSynthesis.speak(utter);
-        } catch (err) {
-          playOnlineFallback(clean, safeComplete);
-        }
+        playOnlineFallback(clean, finish);
       }
 
-      function safeSetStorage(key, val) {
-        try {
-          window.localStorage.setItem(key, val);
-        } catch (e) {}
+      // 화면 전환
+      function switchTab(tab) {
+        clearTimeout(autoNextTimer);
+        var isQuiz = tab === "quiz";
+        document.getElementById("tab-quiz").classList.toggle("active", isQuiz);
+        document.getElementById("tab-db").classList.toggle("active", !isQuiz);
+        document.getElementById("view-db").classList.toggle("hidden", isQuiz);
+        document.getElementById("view-setup").classList.toggle("hidden", !isQuiz);
+        document.getElementById("view-quiz").classList.add("hidden");
+        document.getElementById("view-result").classList.add("hidden");
+        if (!isQuiz) renderWordList();
       }
 
-      // =========================================================================
-      // 3. 음성 합성 (남부 발음 우선 선택 + 모바일/미지원 기기 온라인 TTS 백업)
-      // =========================================================================
-      function isSouthernVoice(v) {
-        var name = (v.name || "").toLowerCase();
-        return (
-          name.indexOf("linh") !== -1 ||
-          name.indexOf("south") !== -1 ||
-          name.indexOf("saigon") !== -1 ||
-          name.indexOf("ho chi minh") !== -1 ||
-          name.indexOf("nam") !== -1
-        );
-      }
-
-      function getVietnameseVoices() {
-        if (!("speechSynthesis" in window) || !window.speechSynthesis.getVoices) {
-          return [];
-        }
-        var all = window.speechSynthesis.getVoices() || [];
-        var vi = all.filter(function(v) {
-          var lang = (v.lang || "").toLowerCase();
-          var name = (v.name || "").toLowerCase();
-          return lang.indexOf("vi") === 0 || name.indexOf("vietnam") !== -1 || name.indexOf("linh") !== -1;
-        });
-
-        vi.sort(function(a, b) {
-          var aS = isSouthernVoice(a) ? 0 : 1;
-          var bS = isSouthernVoice(b) ? 0 : 1;
-          if (aS !== bS) return aS - bS;
-          return (a.name || "").localeCompare(b.name || "");
-        });
-        return vi;
-      }
-
-      function loadVoices() {
-        var sel = document.getElementById("voice-select");
-        if (!sel) return;
-
-        var viVoices = getVietnameseVoices();
-        sel.innerHTML = "";
-
-        if (viVoices.length === 0) {
-          var optFallback = document.createElement("option");
-          optFallback.value = "__ONLINE__";
-          optFallback.textContent = "온라인 베트남어 음성 (자동 백업)";
-          sel.appendChild(optFallback);
-          return;
-        }
-
-        var autoOpt = document.createElement("option");
-        autoOpt.value = "";
-        autoOpt.textContent = isSouthernVoice(viVoices[0])
-          ? "자동 추천: " + viVoices[0].name + " (남부 발음)"
-          : "자동 추천: " + viVoices[0].name;
-        sel.appendChild(autoOpt);
-
-        viVoices.forEach(function(v) {
-          var opt = document.createElement("option");
-          opt.value = v.name;
-          opt.textContent = v.name + (isSouthernVoice(v) ? " [남부]" : "");
-          sel.appendChild(opt);
-        });
-
-        var onlineOpt = document.createElement("option");
-        onlineOpt.value = "__ONLINE__";
-        onlineOpt.textContent = "온라인 베트남어 음성 (브라우저 소리 안 날 때)";
-        sel.appendChild(onlineOpt);
-
-        if (selectedVoiceName) {
-          sel.value = selectedVoiceName;
-        }
-      }
-
-      // =========================================================================
-      // 4. 데이터 초기화, 오타 자동 마이그레이션 및 영구 저장
-      // =========================================================================
-      function buildDefaultList() {
-        var baseTime = Date.now();
-        return DEFAULT_VOCAB.map(function(item, idx) {
-          var ts = baseTime - (DEFAULT_VOCAB.length - idx);
-          return {
-            vn: item.vn,
-            ko: item.ko,
-            isCustom: false,
-            isEdited: false,
-            isNewSet: idx >= NEWSET_START_INDEX,
-            origIndex: idx + 1,
-            createdAt: ts,
-            updatedAt: ts
-          };
-        });
-      }
-
-      function loadWrongSet() {
-        var raw = safeGetStorage(WRONG_KEY);
-        if (!raw) {
-          wrongSet = {};
-          return;
-        }
-        try {
-          var parsed = JSON.parse(raw);
-          wrongSet = (parsed && typeof parsed === "object") ? parsed : {};
-          // 오답 노트 키도 오타 자동 교정 반영
-          Object.keys(AUTO_FIX_MAP).forEach(function(oldKey) {
-            if (wrongSet[oldKey]) {
-              delete wrongSet[oldKey];
-              wrongSet[AUTO_FIX_MAP[oldKey].vn.toLowerCase()] = true;
-            }
-          });
-        } catch (e) {
-          wrongSet = {};
-        }
-      }
-
-      function saveWrongSet() {
-        safeSetStorage(WRONG_KEY, JSON.stringify(wrongSet));
-        updateAllBadges();
-      }
-
-      function initData() {
-        loadWrongSet();
-        var savedList = [];
-        var keys = [STORAGE_KEY].concat(LEGACY_KEYS);
-
-        for (var k = 0; k < keys.length; k++) {
-          var raw = safeGetStorage(keys[k]);
-          if (raw) {
-            try {
-              var parsed = JSON.parse(raw);
-              if (Array.isArray(parsed) && parsed.length > 0) {
-                savedList = parsed;
-                break;
-              }
-            } catch (e) {}
-          }
-        }
-
-        if (savedList.length === 0) {
-          wordDB = buildDefaultList();
-          saveData();
-        } else {
-          var newSetLookup = {};
-          for (var i = NEWSET_START_INDEX; i < DEFAULT_VOCAB.length; i++) {
-            newSetLookup[DEFAULT_VOCAB[i].vn.trim().toLowerCase()] = true;
-          }
-
-          var existingMap = {};
-          var cleanedList = [];
-
-          savedList.forEach(function(item) {
-            if (!item || !item.vn) return;
-            var rawVn = String(item.vn).trim();
-            var lowKey = rawVn.toLowerCase();
-
-            // 기존 저장소의 오타 항목을 교정된 표기로 자동 업그레이드
-            if (AUTO_FIX_MAP[lowKey]) {
-              var fix = AUTO_FIX_MAP[lowKey];
-              item.vn = fix.vn;
-              if (fix.ko && String(item.ko).indexOf("의 오기") !== -1) {
-                item.ko = fix.ko;
-              }
-              lowKey = item.vn.toLowerCase();
-            }
-
-            if (existingMap[lowKey]) return;
-            existingMap[lowKey] = true;
-
-            if (newSetLookup[lowKey]) {
-              item.isNewSet = true;
-            }
-            cleanedList.push(item);
-          });
-
-          // 기본 424개 중 아직 로컬 저장소에 없는 항목 자동 병합
-          var missingDefaults = [];
-          DEFAULT_VOCAB.forEach(function(defItem, idx) {
-            var key = defItem.vn.trim().toLowerCase();
-            if (!existingMap[key]) {
-              missingDefaults.push({
-                vn: defItem.vn,
-                ko: defItem.ko,
-                isCustom: false,
-                isEdited: false,
-                isNewSet: idx >= NEWSET_START_INDEX
-              });
-              existingMap[key] = true;
-            }
-          });
-
-          wordDB = missingDefaults.concat(cleanedList);
-          // 기존 로컬 데이터에 createdAt/origIndex가 없으면 안전한 기본값 부여
-          var fallbackBase = Date.now();
-          wordDB.forEach(function(item, idx) {
-            if (typeof item.origIndex !== "number") {
-              item.origIndex = idx + 1;
-            }
-            if (!item.createdAt) {
-              item.createdAt = item.updatedAt || (fallbackBase - (wordDB.length - idx));
-            }
-          });
-          saveData();
-        }
-
-        selectedVoiceName = safeGetStorage(VOICE_KEY) || "";
-        updateAllBadges();
-      }
-
-      function saveData() {
-        safeSetStorage(STORAGE_KEY, JSON.stringify(wordDB));
-        updateAllBadges();
-      }
-
-      function updateAllBadges() {
-        var total = wordDB.length;
-        var wrongCount = Object.keys(wrongSet).filter(function(k) { return wrongSet[k]; }).length;
-
-        var headerBadge = document.getElementById("header-total-badge");
-        var tabDbBtn = document.getElementById("tab-db-btn");
-        var dbCountText = document.getElementById("db-count-text");
-        var poolAllBtn = document.getElementById("pool-all-btn");
-        var poolWrongBtn = document.getElementById("pool-wrong-btn");
-
-        if (headerBadge) headerBadge.textContent = "총 " + total + "개";
-        if (tabDbBtn) tabDbBtn.textContent = "📚 단어장 (" + total + ")";
-        if (dbCountText) dbCountText.textContent = total;
-        if (poolAllBtn) poolAllBtn.textContent = "전체 단어 (" + total + "+)";
-        if (poolWrongBtn) poolWrongBtn.textContent = "틀린 문제 복습 (" + wrongCount + ")";
-      }
-
-      function addOrUpdateWord(vnRaw, koRaw, focusInput) {
-        var vn = (vnRaw || "").trim();
-        var ko = (koRaw || "").trim();
-        if (!vn || !ko) {
-          showToast("베트남어와 한국어 뜻을 모두 입력해 주세요.", true);
-          return false;
-        }
-
-        var existingIdx = -1;
-        for (var i = 0; i < wordDB.length; i++) {
-          if (wordDB[i].vn.toLowerCase() === vn.toLowerCase()) {
-            existingIdx = i;
-            break;
-          }
-        }
-
-        if (existingIdx !== -1) {
-          var nowUpd = Date.now();
-          wordDB[existingIdx].ko = ko;
-          wordDB[existingIdx].isCustom = true;
-          wordDB[existingIdx].isEdited = true;
-          wordDB[existingIdx].createdAt = nowUpd;
-          wordDB[existingIdx].updatedAt = nowUpd;
-          var updated = wordDB.splice(existingIdx, 1)[0];
-          wordDB.unshift(updated);
-          saveData();
-          saveWordToCloud(updated);
-          renderWordList();
-          showToast("저장됨! 기존 단어 \"" + vn + "\" 뜻 업데이트 완료");
-        } else {
-          var nowAdd = Date.now();
-          var maxOrig = 0;
-          for (var j = 0; j < wordDB.length; j++) {
-            var oi = typeof wordDB[j].origIndex === "number" ? wordDB[j].origIndex : 0;
-            if (oi > maxOrig) maxOrig = oi;
-          }
-          var newWord = {
-            id: makeDocId(vn),
-            vn: vn,
-            ko: ko,
-            isCustom: true,
-            isEdited: false,
-            isNewSet: false,
-            origIndex: Math.max(maxOrig, wordDB.length) + 1,
-            createdAt: nowAdd,
-            updatedAt: nowAdd
-          };
-          wordDB.unshift(newWord);
-          saveData();
-          saveWordToCloud(newWord);
-          renderWordList();
-          showToast("저장됨! \"" + vn + "\" 추가 완료 (총 " + wordDB.length + "개)");
-        }
-
-        if (focusInput) {
-          focusInput.focus();
-        }
-        return true;
-      }
-
-      // =========================================================================
-      // 5. 출제 중 & 단어장 실시간 수정 모달 로직
-      // =========================================================================
-      function openEditModal(wordObj, fromQuiz) {
-        if (!wordObj) return;
-        // 퀴즈 중 1.5초 자동 넘김 타이머가 돌아가고 있다면 일시 정지
-        clearQuizTimer();
-
-        editingTarget.wordRef = wordObj;
-        editingTarget.fromQuiz = !!fromQuiz;
-
-        var vnInp = document.getElementById("edit-input-vn");
-        var koInp = document.getElementById("edit-input-ko");
-        vnInp.value = wordObj.vn || "";
-        koInp.value = wordObj.ko || "";
-
-        document.getElementById("edit-modal").classList.remove("hidden");
-        setTimeout(function() {
-          koInp.focus();
-          koInp.select();
-        }, 30);
-      }
-
-      function closeEditModal() {
-        document.getElementById("edit-modal").classList.add("hidden");
-        editingTarget.wordRef = null;
-        editingTarget.fromQuiz = false;
-      }
-
-      function saveEditedWord() {
-        var target = editingTarget.wordRef;
-        if (!target) return;
-
-        var newVn = (document.getElementById("edit-input-vn").value || "").trim();
-        var newKo = (document.getElementById("edit-input-ko").value || "").trim();
-
-        if (!newVn || !newKo) {
-          showToast("베트남어와 한국어 뜻을 모두 입력해 주세요.", true);
-          return;
-        }
-
-        // 다른 단어와 베트남어 표기가 중복되는지 검사
-        var duplicate = wordDB.some(function(w) {
-          return w !== target && w.vn.toLowerCase() === newVn.toLowerCase();
-        });
-        if (duplicate) {
-          showToast("이미 단어장에 동일한 베트남어 단어가 있습니다.", true);
-          return;
-        }
-
-        var oldVnKey = target.vn.toLowerCase();
-        var newVnKey = newVn.toLowerCase();
-
-        // 오답 노트 키도 함께 갱신
-        if (wrongSet[oldVnKey]) {
-          delete wrongSet[oldVnKey];
-          wrongSet[newVnKey] = true;
-          saveWrongSet();
-        }
-
-        target.vn = newVn;
-        target.ko = newKo;
-        target.isEdited = true;
-        target.updatedAt = Date.now();
-        saveData();
-        saveWordToCloud(target);
-
-        var wasFromQuiz = editingTarget.fromQuiz;
-        closeEditModal();
-
-        if (wasFromQuiz && quiz.active) {
-          refreshCurrentQuestionDisplay();
-        } else {
-          renderWordList();
-        }
-
-        showToast("수정 완료! \"" + newVn + "\" 내용이 즉시 반영되었습니다.");
-      }
-
-      function deleteEditingWord() {
-        var target = editingTarget.wordRef;
-        if (!target) return;
-
-        if (wordDB.length <= 4) {
-          showToast("4지선다 퀴즈를 위해 최소 4개의 단어는 유지해야 합니다.", true);
-          return;
-        }
-
-        var idx = wordDB.indexOf(target);
-        if (idx !== -1) {
-          wordDB.splice(idx, 1);
-        }
-        var vnKey = target.vn.toLowerCase();
-        if (wrongSet[vnKey]) {
-          delete wrongSet[vnKey];
-          saveWrongSet();
-        }
-
-        saveData();
-        deleteWordFromCloud(target);
-        var wasFromQuiz = editingTarget.fromQuiz;
-        var deletedVn = target.vn;
-        closeEditModal();
-
-        if (wasFromQuiz && quiz.active) {
-          // 현재 문제를 목록에서 제거하고 다음 문제 또는 결과 화면으로 자연스럽게 전환
-          quiz.questions.splice(quiz.index, 1);
-          if (quiz.questions.length === 0) {
-            startQuiz();
-          } else if (quiz.index >= quiz.questions.length) {
-            finishQuiz();
-          } else {
-            renderQuestion();
-          }
-        } else {
-          renderWordList();
-        }
-
-        showToast("\"" + deletedVn + "\" 단어가 삭제되었습니다.");
-      }
-
-      // 수정 완료 후 현재 화면에 표시된 문제 텍스트·보기·피드백 정답 문구를 즉시 갱신
-      function refreshCurrentQuestionDisplay() {
-        var q = quiz.questions[quiz.index];
-        if (!q) return;
-
-        var promptEl = document.getElementById("quiz-prompt-word");
-        if (q.direction === "VN_TO_KO") {
-          promptEl.textContent = q.word.vn;
-        } else {
-          promptEl.textContent = q.word.ko;
-        }
-
-        var optBtns = document.querySelectorAll("#options-grid .option-btn");
-        optBtns.forEach(function(btn, idx) {
-          var opt = q.options[idx];
-          if (!opt) return;
-          var textSpan = btn.querySelector(".option-text");
-          if (textSpan) {
-            textSpan.textContent = (q.direction === "VN_TO_KO") ? opt.ko : opt.vn;
-          }
-        });
-
-        var feedbackBox = document.getElementById("feedback-box");
-        var feedbackMsg = document.getElementById("feedback-msg");
-        if (quiz.answered && feedbackBox && !feedbackBox.classList.contains("hidden")) {
-          if (feedbackMsg.classList.contains("err")) {
-            var rightAnswer = (q.direction === "VN_TO_KO") ? q.word.ko : q.word.vn;
-            feedbackMsg.textContent = "✕ 오답입니다. 정답: " + rightAnswer;
-          } else {
-            feedbackMsg.textContent = "✓ 수정 반영 완료! 아래 버튼으로 다음 문제로 이동하세요.";
-          }
-        }
-      }
-
-      // =========================================================================
-      // 6. 퀴즈 로직 및 1.5초 자동 넘김
-      // =========================================================================
+      // 퀴즈 로직
       function shuffle(arr) {
-        var copy = arr.slice();
-        for (var i = copy.length - 1; i > 0; i--) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
           var j = Math.floor(Math.random() * (i + 1));
-          var tmp = copy[i];
-          copy[i] = copy[j];
-          copy[j] = tmp;
+          var t = a[i]; a[i] = a[j]; a[j] = t;
         }
-        return copy;
+        return a;
       }
 
-      function clearQuizTimer() {
-        if (quiz.timerId) {
-          clearTimeout(quiz.timerId);
-          quiz.timerId = null;
-        }
-        var track = document.getElementById("countdown-track");
-        var fill = document.getElementById("countdown-fill");
-        if (track) track.classList.add("hidden");
-        if (fill) fill.classList.remove("run-countdown");
-      }
-
-      function getFilteredPool() {
-        if (selectedPool === "NEWSET") {
-          return wordDB.filter(function(w) { return !!w.isNewSet; });
-        }
-        if (selectedPool === "CUSTOM") {
-          return wordDB.filter(function(w) { return !!w.isCustom; });
-        }
-        if (selectedPool === "WRONG") {
-          return wordDB.filter(function(w) { return !!wrongSet[w.vn.toLowerCase()]; });
-        }
-        return wordDB.slice();
-      }
-
-      function startQuiz(overridePool) {
-        clearQuizTimer();
-        var pool = overridePool || getFilteredPool();
-
-        if (pool.length === 0) {
-          var msg = "선택한 출제 범위에 해당하는 단어가 없습니다.";
-          if (selectedPool === "CUSTOM") msg = "직접 추가한 단어가 아직 없습니다. '+ 새 단어 추가'로 등록해 보세요!";
-          if (selectedPool === "WRONG") msg = "오답 노트가 비어 있습니다! 전체 단어로 퀴즈를 풀어보세요.";
-          showToast(msg, true);
-          return;
-        }
-
+      function startQuiz(onlyWrong) {
         if (wordDB.length < 4) {
-          showToast("4지선다 보기를 만들려면 최소 4개의 단어가 필요합니다.", true);
+          showToast("최소 4개 이상의 단어가 필요합니다.", true);
           return;
         }
-
-        var count = overridePool
-          ? pool.length
-          : (selectedCount === "ALL" ? pool.length : Math.min(selectedCount, pool.length));
-
-        var chosen = shuffle(pool).slice(0, count);
-        var questions = chosen.map(function(target) {
-          var dir = selectedDir === "MIXED"
-            ? (Math.random() < 0.5 ? "VN_TO_KO" : "KO_TO_VN")
-            : selectedDir;
-
-          var distractors = shuffle(wordDB.filter(function(w) {
-            return w !== target &&
-                   w.vn.toLowerCase() !== target.vn.toLowerCase() &&
-                   w.ko.toLowerCase() !== target.ko.toLowerCase();
-          })).slice(0, 3);
-
-          return {
-            word: target,
-            direction: dir,
-            options: shuffle([target].concat(distractors))
-          };
-        });
-
-        quiz = {
-          active: true,
-          questions: questions,
-          index: 0,
-          score: 0,
-          streak: 0,
-          answered: false,
-          sessionWrongs: [],
-          timerId: null
-        };
-
-        document.getElementById("quiz-result-card").classList.add("hidden");
-        document.getElementById("quiz-active-card").classList.remove("hidden");
+        var base = onlyWrong ? wordDB.filter(function(w) { return wrongSet.has(String(w.id)); }) : wordDB.slice();
+        if (base.length === 0) {
+          showToast("오답 노트에 단어가 없습니다.", true);
+          return;
+        }
+        base = shuffle(base);
+        var limit = quiz.count === "ALL" ? base.length : Math.min(Number(quiz.count) || 30, base.length);
+        quiz.pool = base.slice(0, limit);
+        quiz.index = 0;
+        quiz.score = 0;
+        document.getElementById("view-setup").classList.add("hidden");
+        document.getElementById("view-result").classList.add("hidden");
+        document.getElementById("view-quiz").classList.remove("hidden");
         renderQuestion();
       }
 
       function renderQuestion() {
-        clearQuizTimer();
+        clearTimeout(autoNextTimer);
         if (document.activeElement && typeof document.activeElement.blur === "function") {
           document.activeElement.blur();
         }
-        var q = quiz.questions[quiz.index];
-        var total = quiz.questions.length;
-        var num = quiz.index + 1;
-        quiz.answered = false;
-
-        document.getElementById("quiz-counter").textContent = "문제 " + num + " / " + total;
-        document.getElementById("quiz-score").textContent = quiz.score;
-        document.getElementById("quiz-progress-fill").style.width = ((num / total) * 100) + "%";
-        document.getElementById("quiz-dir-badge").textContent =
-          q.direction === "VN_TO_KO" ? "베트남어 → 한국어 뜻" : "한국어 뜻 → 베트남어";
-
-        var streakEl = document.getElementById("quiz-streak");
-        if (quiz.streak >= 2) {
-          streakEl.textContent = "연속 정답 🔥 " + quiz.streak;
-          streakEl.classList.remove("hidden");
-        } else {
-          streakEl.classList.add("hidden");
-        }
-
-        var topNext = document.getElementById("btn-next-top");
-        topNext.disabled = true;
-        topNext.textContent = (num === total) ? "결과 보기 →" : "다음 문제 →";
-
-        var promptEl = document.getElementById("quiz-prompt-word");
-        var speakBtn = document.getElementById("btn-speak-prompt");
-        var autoTts = document.getElementById("chk-auto-tts");
-
-        if (q.direction === "VN_TO_KO") {
-          promptEl.textContent = q.word.vn;
-          speakBtn.classList.remove("hidden");
-          if (autoTts && autoTts.checked) {
-            speakText(q.word.vn);
-          }
-        } else {
-          promptEl.textContent = q.word.ko;
-          speakBtn.classList.add("hidden");
-        }
-
-        var grid = document.getElementById("options-grid");
-        grid.innerHTML = "";
-
-        q.options.forEach(function(opt, idx) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "option-btn";
-          btn.setAttribute("data-opt-idx", String(idx));
-
-          var text = (q.direction === "VN_TO_KO") ? opt.ko : opt.vn;
-          btn.innerHTML =
-            "<span class=\"option-num\">" + (idx + 1) + "</span>" +
-            "<span class=\"option-text\">" + escapeHtml(text) + "</span>";
-          grid.appendChild(btn);
-        });
-
-        document.getElementById("feedback-box").classList.add("hidden");
-      }
-
-      function selectOption(chosenIdx) {
-        if (!quiz.active || quiz.answered) return;
-        quiz.answered = true;
-
-        var q = quiz.questions[quiz.index];
-        var chosen = q.options[chosenIdx];
-        if (!chosen) return;
-
-        var isCorrect = (chosen === q.word || (chosen.vn === q.word.vn && chosen.ko === q.word.ko));
-        var isLast = (quiz.index === quiz.questions.length - 1);
-        var vnKey = q.word.vn.toLowerCase();
-
-        var btns = document.querySelectorAll("#options-grid .option-btn");
-        btns.forEach(function(btn, idx) {
-          btn.disabled = true;
-          var opt = q.options[idx];
-          var rightOpt = (opt === q.word || (opt.vn === q.word.vn && opt.ko === q.word.ko));
-          var numSpan = btn.querySelector(".option-num");
-
-          if (rightOpt) {
-            btn.classList.add("correct");
-            if (numSpan) numSpan.textContent = "✓";
-          } else if (idx === chosenIdx && !isCorrect) {
-            btn.classList.add("wrong");
-            if (numSpan) numSpan.textContent = "✕";
-          } else {
-            btn.classList.add("dimmed");
-          }
-        });
-
-        var autoTts = document.getElementById("chk-auto-tts");
-        var shouldSpeakOnCorrect = (q.direction === "KO_TO_VN" && autoTts && autoTts.checked);
-
-        var feedbackBox = document.getElementById("feedback-box");
-        var feedbackMsg = document.getElementById("feedback-msg");
-        var topNext = document.getElementById("btn-next-top");
-        var inlineNext = document.getElementById("btn-next-inline");
-        var autoAdvance = document.getElementById("chk-auto-advance");
-
-        var nextLabel = isLast ? "결과 보기 →" : "다음 문제 →";
-        topNext.disabled = false;
-        topNext.textContent = nextLabel;
-        inlineNext.textContent = nextLabel;
-
-        var startOneSecCountdown = function() {
-          if (!quiz.active || !quiz.answered) return;
-          feedbackMsg.textContent = "✓ 정답입니다! 1초 후 다음 문제로 넘어갑니다...";
-          var track = document.getElementById("countdown-track");
-          var fill = document.getElementById("countdown-fill");
-          track.classList.remove("hidden");
-          fill.classList.remove("run-countdown");
-          void fill.offsetWidth;
-          fill.classList.add("run-countdown");
-
-          quiz.timerId = setTimeout(function() {
-            goNextQuestion();
-          }, 1000);
-        };
-
-        if (isCorrect) {
-          quiz.score++;
-          quiz.streak++;
-          document.getElementById("quiz-score").textContent = quiz.score;
-
-          if (wrongSet[vnKey]) {
-            delete wrongSet[vnKey];
-            saveWrongSet();
-          }
-
-          feedbackMsg.className = "feedback-msg ok";
-          if (autoAdvance && autoAdvance.checked) {
-            if (shouldSpeakOnCorrect) {
-              feedbackMsg.textContent = "✓ 정답입니다! 음성이 끝난 뒤 1초 후 넘어갑니다...";
-              speakText(q.word.vn, startOneSecCountdown);
-            } else {
-              startOneSecCountdown();
-            }
-          } else {
-            if (shouldSpeakOnCorrect) {
-              speakText(q.word.vn);
-            }
-            feedbackMsg.textContent = "✓ 정답입니다!";
-          }
-        } else {
-          if (shouldSpeakOnCorrect) {
-            speakText(q.word.vn);
-          }
-          quiz.streak = 0;
-          wrongSet[vnKey] = true;
-          saveWrongSet();
-
-          var alreadyInSession = quiz.sessionWrongs.some(function(w) { return w === q.word; });
-          if (!alreadyInSession) {
-            quiz.sessionWrongs.push(q.word);
-          }
-
-          feedbackMsg.className = "feedback-msg err";
-          var rightAnswer = (q.direction === "VN_TO_KO") ? q.word.ko : q.word.vn;
-          feedbackMsg.textContent = "✕ 오답입니다. 정답: " + rightAnswer;
-        }
-
-        feedbackBox.classList.remove("hidden");
-      }
-
-      function goNextQuestion() {
-        if (!quiz.answered) return;
-        clearQuizTimer();
-
-        if (quiz.index + 1 < quiz.questions.length) {
-          quiz.index++;
-          renderQuestion();
-        } else {
-          finishQuiz();
-        }
-      }
-
-      function finishQuiz() {
-        clearQuizTimer();
-        quiz.active = false;
-
-        var total = quiz.questions.length;
-        var accuracy = Math.round((quiz.score / total) * 100);
-
-        document.getElementById("quiz-active-card").classList.add("hidden");
-        document.getElementById("quiz-result-card").classList.remove("hidden");
-
-        document.getElementById("result-emoji").textContent = accuracy >= 80 ? "🏆" : (accuracy >= 50 ? "👏" : "💪");
-        document.getElementById("result-sub").textContent =
-          accuracy === 100 ? "만점입니다! 모든 문제를 완벽하게 맞히셨어요." : "틀린 문제를 복습하고 다시 도전해 보세요.";
-        document.getElementById("res-score").textContent = quiz.score + " / " + total;
-        document.getElementById("res-accuracy").textContent = accuracy + "%";
-        document.getElementById("res-wrong-num").textContent = quiz.sessionWrongs.length + "개";
-        document.getElementById("res-wrong-count").textContent = quiz.sessionWrongs.length;
-
-        var wrongListEl = document.getElementById("wrong-list");
-        var retryBtn = document.getElementById("btn-retry-wrong");
-
-        if (quiz.sessionWrongs.length === 0) {
-          wrongListEl.innerHTML = "<div style=\"padding:20px; text-align:center; font-size:13px; color:#64748b;\">틀린 문제가 없습니다!</div>";
-          retryBtn.classList.add("hidden");
-        } else {
-          retryBtn.classList.remove("hidden");
-          wrongListEl.innerHTML = quiz.sessionWrongs.map(function(w) {
-            return "<div class=\"wrong-item\">" +
-              "<div>" +
-                "<div style=\"font-size:14px; font-weight:800;\">" + escapeHtml(w.vn) + "</div>" +
-                "<div style=\"font-size:12px; color:#64748b;\">" + escapeHtml(w.ko) + "</div>" +
-              "</div>" +
-              "<button type=\"button\" class=\"btn-speak-sm\" data-speak-vn=\"" + escapeAttr(w.vn) + "\">🔊 듣기</button>" +
-            "</div>";
-          }).join("");
-        }
-      }
-
-      // =========================================================================
-      // 7. 탭 전환, 모달 및 단어장 렌더링
-      // =========================================================================
-      function switchTab(tabName) {
-        var quizSec = document.getElementById("section-quiz");
-        var dbSec = document.getElementById("section-db");
-        var quizBtn = document.getElementById("tab-quiz-btn");
-        var dbBtn = document.getElementById("tab-db-btn");
-
-        if (tabName === "quiz") {
-          quizSec.classList.remove("hidden");
-          dbSec.classList.add("hidden");
-          quizBtn.classList.add("active");
-          dbBtn.classList.remove("active");
-        } else {
-          clearQuizTimer();
-          quizSec.classList.add("hidden");
-          dbSec.classList.remove("hidden");
-          dbBtn.classList.add("active");
-          quizBtn.classList.remove("active");
-          renderWordList();
-        }
-      }
-
-      function openAddModal() {
-        clearQuizTimer();
-        var modal = document.getElementById("add-modal");
-        if (!modal) return;
-        modal.classList.remove("hidden");
-        switchModalTab("single");
-        setTimeout(function() {
-          var vnInp = document.getElementById("input-vn");
-          if (vnInp) vnInp.focus();
-        }, 30);
-      }
-
-      function closeAddModal() {
-        var modal = document.getElementById("add-modal");
-        if (modal) modal.classList.add("hidden");
-      }
-
-      function switchModalTab(mode) {
-        var sTab = document.getElementById("modal-tab-single");
-        var bTab = document.getElementById("modal-tab-bulk");
-        var sPanel = document.getElementById("single-add-panel");
-        var bPanel = document.getElementById("bulk-add-panel");
-
-        if (mode === "single") {
-          sTab.classList.add("active");
-          bTab.classList.remove("active");
-          sPanel.classList.remove("hidden");
-          bPanel.classList.add("hidden");
-        } else {
-          bTab.classList.add("active");
-          sTab.classList.remove("active");
-          bPanel.classList.remove("hidden");
-          sPanel.classList.add("hidden");
-        }
-      }
-
-      function renderWordList() {
-        var box = document.getElementById("word-list-box");
-        if (!box) return;
-        var query = (document.getElementById("db-search-input").value || "").toLowerCase().trim();
-
-        var totalLen = wordDB.length;
-        var filtered = wordDB.map(function(item, idx) {
-          var displayNum = typeof item.origIndex === "number" ? item.origIndex : (totalLen - idx);
-          return {
-            ref: item,
-            vn: item.vn,
-            ko: item.ko,
-            isCustom: !!item.isCustom,
-            isEdited: !!item.isEdited,
-            isNewSet: !!item.isNewSet,
-            isWrong: !!wrongSet[item.vn.toLowerCase()],
-            displayNum: displayNum,
-            createdAt: item.createdAt || item.updatedAt || 0,
-            idx: idx
-          };
-        }).filter(function(item) {
-          if (dbFilterMode === "NEWSET" && !item.isNewSet) return false;
-          if (dbFilterMode === "CUSTOM" && !item.isCustom && !item.isEdited) return false;
-          if (dbFilterMode === "WRONG" && !item.isWrong) return false;
-          if (!query) return true;
-          return item.vn.toLowerCase().indexOf(query) !== -1 || item.ko.toLowerCase().indexOf(query) !== -1;
-        });
-
-        // 최신순(기본) vs 번호순 정렬 적용
-        if (dbSortMode === "LATEST") {
-          filtered.sort(function(a, b) {
-            if (b.createdAt !== a.createdAt) return b.createdAt - a.createdAt;
-            return b.displayNum - a.displayNum;
-          });
-        } else {
-          filtered.sort(function(a, b) {
-            return a.displayNum - b.displayNum;
-          });
-        }
-
-        if (filtered.length === 0) {
-          box.innerHTML = "<div style=\"padding:28px; text-align:center; font-size:13px; color:#94a3b8;\">조건에 맞는 단어가 없습니다.</div>";
+        if (quiz.index >= quiz.pool.length) {
+          document.getElementById("view-quiz").classList.add("hidden");
+          document.getElementById("view-result").classList.remove("hidden");
+          var pct = Math.round((quiz.score / quiz.pool.length) * 100);
+          document.getElementById("result-summary").textContent = quiz.pool.length + "문제 중 " + quiz.score + "문제 정답! (" + pct + "점)";
           return;
         }
 
-        box.innerHTML = filtered.map(function(item) {
-          var badges = "";
-          if (item.isCustom) badges += "<span class=\"badge-tag badge-custom\">추가됨</span>";
-          if (item.isEdited) badges += "<span class=\"badge-tag badge-edited\">수정됨</span>";
-          if (item.isNewSet) badges += "<span class=\"badge-tag badge-newset\">단어장2</span>";
-          if (item.isWrong) badges += "<span class=\"badge-tag badge-wrong\">오답</span>";
+        quiz.answered = false;
+        quiz.currentItem = quiz.pool[quiz.index];
+        quiz.currentDir = quiz.direction === "MIXED" ? (Math.random() < 0.5 ? "VN_TO_KO" : "KO_TO_VN") : quiz.direction;
 
-          var delBtn = item.isCustom
-            ? "<button type=\"button\" class=\"btn-del-word\" data-del-idx=\"" + item.idx + "\" title=\"삭제\">삭제</button>"
-            : "";
+        document.getElementById("quiz-progress-text").textContent = (quiz.index + 1) + " / " + quiz.pool.length;
+        document.getElementById("quiz-score-text").textContent = quiz.score;
+        document.getElementById("quiz-progress-fill").style.width = ((quiz.index / quiz.pool.length) * 100) + "%";
+        document.getElementById("question-dir-tag").textContent = quiz.currentDir === "VN_TO_KO" ? "베트남어 → 한국어 뜻" : "한국어 뜻 → 베트남어";
+        document.getElementById("question-word").textContent = quiz.currentDir === "VN_TO_KO" ? quiz.currentItem.vn : quiz.currentItem.ko;
+        document.getElementById("feedback-bar").classList.add("hidden");
 
-          return "<div class=\"word-row\">" +
-            "<div style=\"display:flex; align-items:center; gap:10px; min-width:0;\">" +
-              "<span class=\"word-idx\">#" + item.displayNum + "</span>" +
-              "<button type=\"button\" class=\"btn-speak-sm\" data-speak-vn=\"" + escapeAttr(item.vn) + "\">🔊</button>" +
-              "<div style=\"min-width:0;\">" +
-                "<div style=\"font-size:14px; font-weight:800;\">" + escapeHtml(item.vn) + badges + "</div>" +
-                "<div style=\"font-size:12px; color:#64748b;\">" + escapeHtml(item.ko) + "</div>" +
-              "</div>" +
-            "</div>" +
-            "<div class=\"row-actions\">" +
-              "<button type=\"button\" class=\"btn-row-edit\" data-edit-idx=\"" + item.idx + "\">수정</button>" +
-              delBtn +
-            "</div>" +
-          "</div>";
-        }).join("");
-      }
+        var distractors = shuffle(wordDB.filter(function(w) { return String(w.id) !== String(quiz.currentItem.id); })).slice(0, 3);
+        var choices = shuffle([quiz.currentItem].concat(distractors));
 
-      function downloadBackup(type) {
-        var date = new Date().toISOString().slice(0, 10);
-        var content = "";
-        var mime = "";
-        var filename = "";
+        var grid = document.getElementById("options-grid");
+        grid.innerHTML = "";
+        choices.forEach(function(item, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = '<span class="option-num">' + (idx + 1) + '</span><span>' + (quiz.currentDir === "VN_TO_KO" ? item.ko : item.vn) + '</span>';
+          btn.addEventListener("click", function() { handleAnswer(btn, item); });
+          grid.appendChild(btn);
+        });
 
-        if (type === "json") {
-          content = JSON.stringify(wordDB, null, 2);
-          mime = "application/json;charset=utf-8;";
-          filename = "vietnamese_vocab_" + date + ".json";
-        } else {
-          var rows = ["베트남어,한국어 뜻"].concat(wordDB.map(function(w) {
-            return "\"" + String(w.vn).replace(/"/g, "\"\"") + "\",\"" + String(w.ko).replace(/"/g, "\"\"") + "\"";
-          }));
-          content = "\uFEFF" + rows.join("\n");
-          mime = "text/csv;charset=utf-8;";
-          filename = "vietnamese_vocab_" + date + ".csv";
+        if (quiz.currentDir === "VN_TO_KO") {
+          speakText(quiz.currentItem.vn);
         }
-
-        var blob = new Blob([content], { type: mime });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast(filename + " 다운로드 완료");
       }
 
-      // =========================================================================
-      // 8. 유틸리티 및 안전한 이벤트 바인딩 (이벤트 위임 포함)
-      // =========================================================================
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
+      function handleAnswer(btn, chosen) {
+        if (quiz.answered) return;
+        quiz.answered = true;
+        var isCorrect = String(chosen.id) === String(quiz.currentItem.id);
+        var buttons = document.querySelectorAll("#options-grid .option-btn");
+        buttons.forEach(function(b) {
+          b.disabled = true;
+          var txt = b.lastChild.textContent;
+          var rightTxt = quiz.currentDir === "VN_TO_KO" ? quiz.currentItem.ko : quiz.currentItem.vn;
+          if (txt === rightTxt) b.classList.add("correct");
+        });
+
+        var fb = document.getElementById("feedback-bar");
+        var ft = document.getElementById("feedback-text");
+        fb.classList.remove("hidden", "ok", "bad");
+
+        if (isCorrect) {
+          quiz.score++;
+          wrongSet.delete(String(quiz.currentItem.id));
+          fb.classList.add("ok");
+          ft.textContent = "✅ 정답! (" + quiz.currentItem.vn + " = " + quiz.currentItem.ko + ")";
+          // 음성이 다 나온 뒤 1초 후 자동 넘김
+          speakText(quiz.currentItem.vn, function() {
+            autoNextTimer = setTimeout(function() {
+              quiz.index++;
+              renderQuestion();
+            }, 1000);
+          });
+        } else {
+          btn.classList.add("wrong");
+          wrongSet.add(String(quiz.currentItem.id));
+          fb.classList.add("bad");
+          ft.textContent = "❌ 오답! 정답: " + quiz.currentItem.vn + " (" + quiz.currentItem.ko + ")";
+          speakText(quiz.currentItem.vn);
+        }
+        saveLocal();
       }
 
-      function escapeAttr(str) {
-        return String(str).replace(/"/g, "&quot;");
+      // 단어장 렌더링
+      function renderWordList() {
+        var q = (document.getElementById("db-search").value || "").trim().toLowerCase();
+        var list = wordDB.filter(function(w) {
+          if (dbFilter === "custom" && !w.isCustom && !w.isEdited) return false;
+          if (dbFilter === "wrong" && !wrongSet.has(String(w.id))) return false;
+          if (q && w.vn.toLowerCase().indexOf(q) === -1 && w.ko.toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        list.sort(function(a, b) {
+          var ta = Number(a.createdAt) || 0;
+          var tb = Number(b.createdAt) || 0;
+          return dbSortMode === "newest" ? (tb - ta) : (ta - tb);
+        });
+
+        var box = document.getElementById("word-list");
+        box.innerHTML = "";
+        if (list.length === 0) {
+          box.innerHTML = '<div style="padding:28px; text-align:center; color:#94a3b8; font-size:13px;">표시할 단어가 없습니다.</div>';
+          return;
+        }
+        list.forEach(function(w, idx) {
+          var row = document.createElement("div");
+          row.className = "word-item";
+          var num = dbSortMode === "newest" ? (list.length - idx) : (idx + 1);
+          row.innerHTML =
+            '<span class="word-idx">#' + num + '</span>' +
+            '<button type="button" class="btn-speak-mini" title="발음 듣기">🔊</button>' +
+            '<div class="word-main"><div class="word-vn">' + w.vn + '</div><div class="word-ko">' + w.ko + '</div></div>' +
+            '<button type="button" class="btn-outline" style="padding:5px 10px; font-size:12px;">수정</button>';
+          row.querySelector(".btn-speak-mini").addEventListener("click", function() { speakText(w.vn); });
+          row.querySelector(".btn-outline").addEventListener("click", function() { openWordModal(w); });
+          box.appendChild(row);
+        });
       }
 
-      function showToast(msg, isError) {
-        var wrap = document.getElementById("toast-wrap");
-        if (!wrap) return;
-        var el = document.createElement("div");
-        el.className = "toast-item" + (isError ? " error" : "");
-        el.textContent = msg;
-        wrap.appendChild(el);
-        setTimeout(function() {
-          if (el && el.parentNode) {
-            el.parentNode.removeChild(el);
-          }
-        }, 2500);
+      function addSingleWord(vn, ko) {
+        vn = (vn || "").trim();
+        ko = (ko || "").trim();
+        if (!vn || !ko) { showToast("베트남어와 한국어 뜻을 모두 입력하세요.", true); return false; }
+        var now = Date.now();
+        var item = { id: "u_" + now + "_" + Math.floor(Math.random() * 1000), vn: vn, ko: ko, isCustom: true, isEdited: false, isNewSet: false, origIndex: wordDB.length + 1, createdAt: now, updatedAt: now };
+        wordDB.push(item);
+        saveLocal();
+        renderWordList();
+        saveWordToCloud(item);
+        showToast("단어가 추가되어 시트에 저장 중입니다!");
+        return true;
+      }
+
+      // 단어 모달
+      function openWordModal(target) {
+        editingTarget = target || null;
+        document.getElementById("word-modal-title").textContent = target ? "단어 수정" : "새 단어 추가";
+        document.getElementById("modal-vn").value = target ? target.vn : "";
+        document.getElementById("modal-ko").value = target ? target.ko : "";
+        document.getElementById("modal-bulk").value = "";
+        document.getElementById("bulk-wrap").classList.toggle("hidden", !!target);
+        document.getElementById("btn-modal-delete").classList.toggle("hidden", !target);
+        document.getElementById("word-modal").classList.remove("hidden");
+      }
+
+      function closeWordModal() {
+        document.getElementById("word-modal").classList.add("hidden");
+        editingTarget = null;
       }
 
       function bindEvents() {
-        // 전역 이벤트 위임: 동적 생성 버튼 (보기 선택, 음성 듣기, 단어 수정, 단어 삭제)
-        document.addEventListener("click", function(e) {
-          var target = e.target;
-          if (!target || !target.closest) return;
+        document.getElementById("tab-quiz").addEventListener("click", function() { switchTab("quiz"); });
+        document.getElementById("tab-db").addEventListener("click", function() { switchTab("db"); });
+        document.getElementById("sync-status-badge").addEventListener("click", syncWithSheet);
 
-          var optBtn = target.closest(".option-btn");
-          if (optBtn && !optBtn.disabled) {
-            var idx = parseInt(optBtn.getAttribute("data-opt-idx"), 10);
-            if (!isNaN(idx)) selectOption(idx);
-            return;
-          }
-
-          var speakEl = target.closest("[data-speak-vn]");
-          if (speakEl) {
-            speakText(speakEl.getAttribute("data-speak-vn"));
-            return;
-          }
-
-          var editEl = target.closest("[data-edit-idx]");
-          if (editEl) {
-            var eIdx = parseInt(editEl.getAttribute("data-edit-idx"), 10);
-            if (!isNaN(eIdx) && wordDB[eIdx]) {
-              openEditModal(wordDB[eIdx], false);
-            }
-            return;
-          }
-
-          var delEl = target.closest("[data-del-idx]");
-          if (delEl) {
-            var dIdx = parseInt(delEl.getAttribute("data-del-idx"), 10);
-            if (!isNaN(dIdx) && wordDB[dIdx]) {
-              if (wordDB.length <= 4) {
-                showToast("최소 4개의 단어는 유지해야 합니다.", true);
-                return;
-              }
-              var removed = wordDB.splice(dIdx, 1)[0];
-              saveData();
-              deleteWordFromCloud(removed);
-              renderWordList();
-              showToast("\"" + removed.vn + "\" 삭제 완료");
-            }
-            return;
-          }
-        });
-
-        // 헤더 탭 & 새 단어 추가 모달 열기
-        document.getElementById("tab-quiz-btn").addEventListener("click", function() { switchTab("quiz"); });
-        document.getElementById("tab-db-btn").addEventListener("click", function() { switchTab("db"); });
-        document.getElementById("cloud-sync-badge").style.cursor = "pointer";
-        document.getElementById("cloud-sync-badge").title = "클릭하여 구글 시트에서 최신 단어 다시 불러오기";
-        document.getElementById("cloud-sync-badge").addEventListener("click", function() {
-          initCloud();
-          showToast("구글 시트에서 최신 단어를 다시 불러옵니다...");
-        });
-        document.getElementById("open-modal-btn").addEventListener("click", openAddModal);
-        document.getElementById("btn-db-open-modal").addEventListener("click", openAddModal);
-
-        // 새 단어 추가 모달 제어
-        document.getElementById("close-modal-btn").addEventListener("click", closeAddModal);
-        document.getElementById("cancel-bulk-btn").addEventListener("click", closeAddModal);
-        document.getElementById("add-modal").addEventListener("click", function(e) {
-          if (e.target && e.target.id === "add-modal") closeAddModal();
-        });
-        document.getElementById("modal-tab-single").addEventListener("click", function() { switchModalTab("single"); });
-        document.getElementById("modal-tab-bulk").addEventListener("click", function() { switchModalTab("bulk"); });
-
-        // 실시간 단어 수정 모달 제어
-        document.getElementById("btn-edit-current-word").addEventListener("click", function() {
-          var q = quiz.questions[quiz.index];
-          if (q && q.word) openEditModal(q.word, true);
-        });
-        document.getElementById("btn-edit-in-feedback").addEventListener("click", function() {
-          var q = quiz.questions[quiz.index];
-          if (q && q.word) openEditModal(q.word, true);
-        });
-        document.getElementById("close-edit-modal-btn").addEventListener("click", closeEditModal);
-        document.getElementById("btn-cancel-edit").addEventListener("click", closeEditModal);
-        document.getElementById("edit-modal").addEventListener("click", function(e) {
-          if (e.target && e.target.id === "edit-modal") closeEditModal();
-        });
-        document.getElementById("btn-save-edit").addEventListener("click", saveEditedWord);
-        document.getElementById("btn-delete-in-edit").addEventListener("click", deleteEditingWord);
-        document.getElementById("edit-input-vn").addEventListener("keydown", function(e) {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            document.getElementById("edit-input-ko").focus();
-          }
-        });
-        document.getElementById("edit-input-ko").addEventListener("keydown", function(e) {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            saveEditedWord();
-          }
-        });
-
-        // 모달 1개씩 연속 입력
-        function submitModalSingle() {
-          var vnInp = document.getElementById("input-vn");
-          var koInp = document.getElementById("input-ko");
-          if (addOrUpdateWord(vnInp.value, koInp.value, vnInp)) {
-            vnInp.value = "";
-            koInp.value = "";
-          }
-        }
-        document.getElementById("btn-save-single").addEventListener("click", submitModalSingle);
-        document.getElementById("input-vn").addEventListener("keydown", function(e) {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            document.getElementById("input-ko").focus();
-          }
-        });
-        document.getElementById("input-ko").addEventListener("keydown", function(e) {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            submitModalSingle();
-          }
-        });
-
-        // 단어장 탭 상단 빠른 입력
-        function submitInlineSingle() {
-          var vnInp = document.getElementById("inline-input-vn");
-          var koInp = document.getElementById("inline-input-ko");
-          if (addOrUpdateWord(vnInp.value, koInp.value, vnInp)) {
-            vnInp.value = "";
-            koInp.value = "";
-          }
-        }
-        document.getElementById("btn-inline-add").addEventListener("click", submitInlineSingle);
-        document.getElementById("inline-input-vn").addEventListener("keydown", function(e) {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            document.getElementById("inline-input-ko").focus();
-          }
-        });
-        document.getElementById("inline-input-ko").addEventListener("keydown", function(e) {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            submitInlineSingle();
-          }
-        });
-
-        // 모달 여러 개 일괄 등록
-        document.getElementById("save-bulk-btn").addEventListener("click", function() {
-          var area = document.getElementById("input-bulk");
-          var lines = (area.value || "").split(/\r?\n/);
-          var parsed = [];
-
-          lines.forEach(function(line) {
-            var t = line.trim();
-            if (!t) return;
-            var vn = "", ko = "";
-            if (t.indexOf("\t") !== -1) {
-              var parts = t.split("\t");
-              vn = parts[0].trim();
-              ko = parts.slice(1).join(" ").trim();
-            } else if (t.indexOf(" - ") !== -1) {
-              var idx1 = t.indexOf(" - ");
-              vn = t.slice(0, idx1).trim();
-              ko = t.slice(idx1 + 3).trim();
-            } else if (t.indexOf(",") !== -1) {
-              var idx2 = t.indexOf(",");
-              vn = t.slice(0, idx2).trim();
-              ko = t.slice(idx2 + 1).trim();
-            }
-            if (vn && ko) parsed.push({ vn: vn, ko: ko, isCustom: true, isEdited: false, isNewSet: false });
+        document.querySelectorAll("#dir-group .pill-btn").forEach(function(b) {
+          b.addEventListener("click", function() {
+            document.querySelectorAll("#dir-group .pill-btn").forEach(function(x) { x.classList.remove("active"); });
+            b.classList.add("active");
+            quiz.direction = b.dataset.dir;
           });
-
-          if (parsed.length === 0) {
-            showToast("인식된 단어가 없습니다. \"베트남어, 한국어 뜻\" 형식으로 입력해 주세요.", true);
-            return;
-          }
-
-          var existingMap = {};
-          wordDB.forEach(function(w, idx) { existingMap[w.vn.toLowerCase()] = idx; });
-
-          var addedCount = 0;
-          var updatedCount = 0;
-          var bulkNow = Date.now();
-          var maxOrigBulk = 0;
-          for (var m = 0; m < wordDB.length; m++) {
-            var moi = typeof wordDB[m].origIndex === "number" ? wordDB[m].origIndex : 0;
-            if (moi > maxOrigBulk) maxOrigBulk = moi;
-          }
-          parsed.reverse().forEach(function(item, bIdx) {
-            var key = item.vn.toLowerCase();
-            var ts = bulkNow + bIdx;
-            if (typeof existingMap[key] === "number") {
-              wordDB[existingMap[key]].ko = item.ko;
-              wordDB[existingMap[key]].isCustom = true;
-              wordDB[existingMap[key]].isEdited = true;
-              wordDB[existingMap[key]].createdAt = ts;
-              wordDB[existingMap[key]].updatedAt = ts;
-              saveWordToCloud(wordDB[existingMap[key]]);
-              updatedCount++;
-            } else {
-              maxOrigBulk++;
-              item.id = makeDocId(item.vn);
-              item.origIndex = maxOrigBulk;
-              item.createdAt = ts;
-              item.updatedAt = ts;
-              wordDB.unshift(item);
-              saveWordToCloud(item);
-              addedCount++;
-            }
-          });
-
-          saveData();
-          renderWordList();
-          area.value = "";
-          closeAddModal();
-          showToast("신규 " + addedCount + "개 등록" + (updatedCount > 0 ? ", 기존 " + updatedCount + "개 업데이트" : "") + " 완료!");
         });
-
-        // 출제 범위 버튼
-        document.querySelectorAll(".pool-btn").forEach(function(btn) {
-          btn.addEventListener("click", function() {
-            document.querySelectorAll(".pool-btn").forEach(function(b) { b.classList.remove("active"); });
-            btn.classList.add("active");
-            selectedPool = btn.getAttribute("data-pool");
-            startQuiz();
+        document.querySelectorAll("#count-group .pill-btn").forEach(function(b) {
+          b.addEventListener("click", function() {
+            document.querySelectorAll("#count-group .pill-btn").forEach(function(x) { x.classList.remove("active"); });
+            b.classList.add("active");
+            quiz.count = b.dataset.count;
           });
         });
 
-        // 퀴즈 방향 버튼
-        document.querySelectorAll(".dir-btn").forEach(function(btn) {
-          btn.addEventListener("click", function() {
-            document.querySelectorAll(".dir-btn").forEach(function(b) { b.classList.remove("active"); });
-            btn.classList.add("active");
-            selectedDir = btn.getAttribute("data-dir");
-            startQuiz();
-          });
+        document.getElementById("btn-start-quiz").addEventListener("click", function() { startQuiz(false); });
+        document.getElementById("btn-start-wrong-quiz").addEventListener("click", function() { startQuiz(true); });
+        document.getElementById("btn-quit-quiz").addEventListener("click", function() { switchTab("quiz"); });
+        document.getElementById("btn-restart-quiz").addEventListener("click", function() { startQuiz(false); });
+        document.getElementById("btn-back-setup").addEventListener("click", function() { switchTab("quiz"); });
+        document.getElementById("btn-speak-question").addEventListener("click", function() {
+          if (quiz.currentItem) speakText(quiz.currentItem.vn);
+        });
+        document.getElementById("btn-edit-current").addEventListener("click", function() {
+          if (quiz.currentItem) openWordModal(quiz.currentItem);
+        });
+        document.getElementById("btn-next-question").addEventListener("click", function() {
+          clearTimeout(autoNextTimer);
+          quiz.index++;
+          renderQuestion();
         });
 
-        // 문항 수 버튼
-        document.querySelectorAll(".count-btn").forEach(function(btn) {
-          btn.addEventListener("click", function() {
-            document.querySelectorAll(".count-btn").forEach(function(b) { b.classList.remove("active"); });
-            btn.classList.add("active");
-            var c = btn.getAttribute("data-count");
-            selectedCount = (c === "ALL") ? "ALL" : parseInt(c, 10);
-            startQuiz();
-          });
-        });
-
-        // 퀴즈 액션 버튼
-        document.getElementById("btn-shuffle-quiz").addEventListener("click", function() { startQuiz(); });
-        document.getElementById("btn-restart-from-result").addEventListener("click", function() { startQuiz(); });
-        document.getElementById("btn-retry-wrong").addEventListener("click", function() {
-          if (quiz.sessionWrongs.length > 0) startQuiz(quiz.sessionWrongs.slice());
-        });
-        document.getElementById("btn-next-top").addEventListener("click", goNextQuestion);
-        document.getElementById("btn-next-inline").addEventListener("click", goNextQuestion);
-        document.getElementById("btn-speak-prompt").addEventListener("click", function() {
-          var q = quiz.questions[quiz.index];
-          if (q) speakText(q.word.vn);
-        });
-
-        document.getElementById("chk-auto-advance").addEventListener("change", function(e) {
-          if (!e.target.checked) clearQuizTimer();
-        });
-
-        // 음성 선택 및 테스트
+        // 음성 선택 & 테스트
         document.getElementById("voice-select").addEventListener("change", function(e) {
           selectedVoiceName = e.target.value || "";
           safeSetStorage(VOICE_KEY, selectedVoiceName);
         });
-
         document.getElementById("btn-test-voice").addEventListener("click", function() {
           speakText("Xin chào, tôi là giọng miền Nam.");
         });
 
-        // 단어장 탭 검색, 필터, 정렬, 백업/복원
-        document.getElementById("db-search-input").addEventListener("input", renderWordList);
+        // 빠른 단어 추가
+        var doQuickAdd = function() {
+          var vnEl = document.getElementById("quick-vn");
+          var koEl = document.getElementById("quick-ko");
+          if (addSingleWord(vnEl.value, koEl.value)) {
+            vnEl.value = ""; koEl.value = ""; vnEl.focus();
+          }
+        };
+        document.getElementById("btn-quick-add").addEventListener("click", doQuickAdd);
+        document.getElementById("quick-ko").addEventListener("keydown", function(e) { if (e.key === "Enter") doQuickAdd(); });
 
-        document.querySelectorAll(".sort-btn").forEach(function(btn) {
-          btn.addEventListener("click", function() {
-            document.querySelectorAll(".sort-btn").forEach(function(b) { b.classList.remove("active"); });
-            btn.classList.add("active");
-            dbSortMode = btn.getAttribute("data-sort") || "LATEST";
-            renderWordList();
-          });
-        });
-
-        document.querySelectorAll(".db-filter-btn").forEach(function(btn) {
-          btn.addEventListener("click", function() {
-            document.querySelectorAll(".db-filter-btn").forEach(function(b) { b.classList.remove("active"); });
-            btn.classList.add("active");
-            dbFilterMode = btn.getAttribute("data-filter");
-            renderWordList();
-          });
-        });
-
-        document.getElementById("btn-export-json").addEventListener("click", function() { downloadBackup("json"); });
-        document.getElementById("btn-export-csv").addEventListener("click", function() { downloadBackup("csv"); });
-
-        document.getElementById("btn-reset-db").addEventListener("click", function() {
-          wordDB = buildDefaultList();
-          wrongSet = {};
-          saveData();
-          saveWrongSet();
+        // 검색/정렬/필터
+        document.getElementById("db-search").addEventListener("input", renderWordList);
+        document.getElementById("btn-toggle-sort").addEventListener("click", function(e) {
+          dbSortMode = dbSortMode === "newest" ? "oldest" : "newest";
+          e.target.textContent = dbSortMode === "newest" ? "⬇️ 최신순" : "⬆️ 번호순";
           renderWordList();
-          showToast("기본 424단어로 초기화되었습니다.");
+        });
+        document.querySelectorAll(".filter-chip[data-filter]").forEach(function(b) {
+          b.addEventListener("click", function() {
+            document.querySelectorAll(".filter-chip[data-filter]").forEach(function(x) { x.classList.remove("active"); });
+            b.classList.add("active");
+            dbFilter = b.dataset.filter;
+            renderWordList();
+          });
         });
 
-        document.getElementById("file-import-input").addEventListener("change", function(e) {
-          var file = e.target.files[0];
-          if (!file) return;
-          var reader = new FileReader();
-          reader.onload = function(ev) {
-            var text = ev.target.result || "";
-            var items = [];
-            try {
-              if (file.name.toLowerCase().endsWith(".json")) {
-                var arr = JSON.parse(text);
-                if (Array.isArray(arr)) {
-                  arr.forEach(function(x) {
-                    if (x && x.vn && (x.ko || x.kr)) {
-                      items.push({ vn: String(x.vn).trim(), ko: String(x.ko || x.kr).trim(), isCustom: true, isEdited: false, isNewSet: false });
-                    }
-                  });
-                }
-              } else {
-                text.split(/\r?\n/).forEach(function(line, i) {
-                  var t = line.trim();
-                  if (!t) return;
-                  if (i === 0 && t.indexOf("베트남어") !== -1 && t.indexOf("한국어") !== -1) return;
-                  var m = t.match(/^"((?:""|[^"])*)"\s*,\s*"((?:""|[^"])*)"$/);
-                  if (m) {
-                    items.push({ vn: m[1].replace(/""/g, "\"").trim(), ko: m[2].replace(/""/g, "\"").trim(), isCustom: true, isEdited: false, isNewSet: false });
-                  } else if (t.indexOf(",") !== -1) {
-                    var idx = t.indexOf(",");
-                    items.push({ vn: t.slice(0, idx).trim(), ko: t.slice(idx + 1).trim(), isCustom: true, isEdited: false, isNewSet: false });
-                  }
-                });
+        // 단어 모달
+        document.getElementById("btn-open-add-modal").addEventListener("click", function() { openWordModal(null); });
+        document.getElementById("btn-db-add-modal").addEventListener("click", function() { openWordModal(null); });
+        document.getElementById("close-word-modal").addEventListener("click", closeWordModal);
+        document.getElementById("btn-modal-cancel").addEventListener("click", closeWordModal);
+        document.getElementById("btn-modal-save").addEventListener("click", function() {
+          if (editingTarget) {
+            editingTarget.vn = document.getElementById("modal-vn").value.trim();
+            editingTarget.ko = document.getElementById("modal-ko").value.trim();
+            editingTarget.isEdited = true;
+            editingTarget.updatedAt = Date.now();
+            saveLocal();
+            saveWordToCloud(editingTarget);
+            renderWordList();
+            showToast("단어가 수정되었습니다.");
+            closeWordModal();
+            return;
+          }
+          var bulk = (document.getElementById("modal-bulk").value || "").trim();
+          if (bulk) {
+            var lines = bulk.split(/\n+/);
+            var added = 0;
+            lines.forEach(function(line) {
+              var parts = line.split(/\t| - |,|:/);
+              if (parts.length >= 2) {
+                if (addSingleWord(parts[0], parts.slice(1).join(" "))) added++;
               }
-            } catch (err) {
-              showToast("파일 형식을 읽을 수 없습니다.", true);
-              e.target.value = "";
-              return;
-            }
-
-            var existing = {};
-            wordDB.forEach(function(w) { existing[w.vn.toLowerCase()] = true; });
-            var unique = items.filter(function(it) {
-              return it.vn && it.ko && !existing[it.vn.toLowerCase()];
             });
-
-            if (unique.length === 0) {
-              showToast("새로 합칠 단어가 없거나 모두 이미 등록되어 있습니다.");
-            } else {
-              wordDB = unique.concat(wordDB);
-              saveData();
-              renderWordList();
-              showToast("새 단어 " + unique.length + "개를 합쳤습니다!");
+            showToast(added + "개 단어가 일괄 추가되었습니다.");
+            closeWordModal();
+          } else {
+            if (addSingleWord(document.getElementById("modal-vn").value, document.getElementById("modal-ko").value)) {
+              closeWordModal();
             }
-            e.target.value = "";
-          };
-          reader.readAsText(file, "UTF-8");
+          }
+        });
+        document.getElementById("btn-modal-delete").addEventListener("click", function() {
+          if (!editingTarget) return;
+          var delId = editingTarget.id;
+          wordDB = wordDB.filter(function(w) { return String(w.id) !== String(delId); });
+          wrongSet.delete(String(delId));
+          saveLocal();
+          deleteWordFromCloud(delId);
+          renderWordList();
+          showToast("단어가 삭제되었습니다.");
+          closeWordModal();
+        });
+
+        // AI 음성 설정 모달
+        var aiModal = document.getElementById("ai-tts-modal");
+        document.getElementById("btn-open-ai-tts").addEventListener("click", function() {
+          document.getElementById("ai-tts-provider").value = aiTtsConfig.provider || "none";
+          document.getElementById("ai-tts-apikey").value = aiTtsConfig.apiKey || "";
+          document.getElementById("ai-tts-voice").value = aiTtsConfig.voiceId || "";
+          aiModal.classList.remove("hidden");
+        });
+        var closeAi = function() { aiModal.classList.add("hidden"); };
+        document.getElementById("close-ai-tts-btn").addEventListener("click", closeAi);
+        document.getElementById("btn-cancel-ai-tts").addEventListener("click", closeAi);
+        document.getElementById("btn-save-ai-tts").addEventListener("click", function() {
+          aiTtsConfig.provider = document.getElementById("ai-tts-provider").value || "none";
+          aiTtsConfig.apiKey = (document.getElementById("ai-tts-apikey").value || "").trim();
+          aiTtsConfig.voiceId = (document.getElementById("ai-tts-voice").value || "").trim();
+          safeSetStorage(AI_TTS_KEY, JSON.stringify(aiTtsConfig));
+          closeAi();
+          showToast("AI 음성 설정이 저장되었습니다!");
+        });
+        document.getElementById("btn-test-ai-tts").addEventListener("click", function() {
+          aiTtsConfig.provider = document.getElementById("ai-tts-provider").value || "none";
+          aiTtsConfig.apiKey = (document.getElementById("ai-tts-apikey").value || "").trim();
+          aiTtsConfig.voiceId = (document.getElementById("ai-tts-voice").value || "").trim();
+          speakText("Xin chào, bạn khỏe không?");
         });
 
         // 키보드 단축키
         document.addEventListener("keydown", function(e) {
-          var addModal = document.getElementById("add-modal");
-          if (addModal && !addModal.classList.contains("hidden")) {
-            if (e.key === "Escape") closeAddModal();
-            return;
-          }
-          var editModal = document.getElementById("edit-modal");
-          if (editModal && !editModal.classList.contains("hidden")) {
-            if (e.key === "Escape") closeEditModal();
-            return;
-          }
-          if (!quiz.active) return;
-          if (document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA")) return;
-
+          if (document.getElementById("view-quiz").classList.contains("hidden")) return;
+          if (["INPUT", "TEXTAREA", "SELECT"].indexOf(e.target.tagName) !== -1) return;
           if (!quiz.answered && ["1", "2", "3", "4"].indexOf(e.key) !== -1) {
-            var idx = parseInt(e.key, 10) - 1;
-            selectOption(idx);
-          } else if (quiz.answered && (e.key === "Enter" || e.key === " ")) {
-            e.preventDefault();
-            goNextQuestion();
+            var btns = document.querySelectorAll("#options-grid .option-btn");
+            var idx = Number(e.key) - 1;
+            if (btns[idx]) btns[idx].click();
+          } else if (quiz.answered && e.key === "Enter") {
+            clearTimeout(autoNextTimer);
+            quiz.index++;
+            renderQuestion();
+          } else if (e.key.toLowerCase() === "r" && quiz.currentItem) {
+            speakText(quiz.currentItem.vn);
           }
         });
       }
 
-      // =========================================================================
-      // 9. 앱 초기화 (중복 실행 방지 가드 포함)
-      // =========================================================================
-      var initialized = false;
-      function init() {
-        if (initialized) return;
-        initialized = true;
-        initData();
-        bindEvents();
-        loadVoices();
-        if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
-          window.speechSynthesis.onvoiceschanged = loadVoices;
-        }
-        setTimeout(loadVoices, 300);
-        startQuiz();
-        initCloud();
+      loadLocal();
+      bindEvents();
+      populateVoiceSelect();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.onvoiceschanged = populateVoiceSelect;
       }
-
-      document.addEventListener("DOMContentLoaded", init);
-      if (document.readyState !== "loading") {
-        init();
-      }
+      syncWithSheet();
     })();
   </script>
 </body>
