@@ -1011,19 +1011,28 @@
             var vId = aiTtsConfig.voiceId || "EXAVITQu4vr4xnSDxMaL";
             res = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(vId), {
               method: "POST",
-              headers: { "xi-api-key": aiTtsConfig.apiKey, "Content-Type": "application/json" },
+              headers: { "xi-api-key": aiTtsConfig.apiKey, "Content-Type": "application/json", "Accept": "audio/mpeg" },
               body: JSON.stringify({ text: cleanText, model_id: "eleven_multilingual_v2" })
             });
           } else {
             playOnlineFallback(cleanText, finish);
             return;
           }
-          if (!res.ok) throw new Error("HTTP " + res.status);
+          if (!res.ok) {
+            var errDetail = "";
+            try {
+              var errJson = await res.json();
+              errDetail = (errJson.detail && (errJson.detail.message || errJson.detail.status)) ||
+                          (errJson.error && errJson.error.message) || "";
+            } catch (e) {}
+            throw new Error("HTTP " + res.status + (errDetail ? " - " + errDetail : ""));
+          }
           var blobUrl = URL.createObjectURL(await res.blob());
           aiAudioCache[cacheKey] = blobUrl;
           playUrl(blobUrl);
         } catch (err) {
-          showToast("AI 음성 호출 실패 — 기본 음성으로 재생합니다.", true);
+          console.error("AI TTS error:", err);
+          showToast("AI 음성 실패: " + (err.message || "알 수 없는 오류"), true);
           playOnlineFallback(cleanText, finish);
         }
       }
