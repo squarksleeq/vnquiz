@@ -637,9 +637,11 @@
       transition: all 0.12s ease;
     }
 
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #f0fdf9;
+    @media (hover: hover) {
+      .option-btn:hover:not(:disabled) {
+        border-color: var(--primary);
+        background: #f0fdf9;
+      }
     }
 
     .option-btn:disabled {
@@ -2808,6 +2810,9 @@
 
       function renderQuestion() {
         clearQuizTimer();
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
         var q = quiz.questions[quiz.index];
         var total = quiz.questions.length;
         var num = quiz.index + 1;
